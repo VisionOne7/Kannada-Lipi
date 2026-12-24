@@ -10,10 +10,26 @@ import './About.css';
 
 const CHANGELOG_DATA = [
     {
+        version: "3.5.0",
+        date: "ಡಿಸೆಂಬರ್ ೨೦೨೬",
+        author: "VisionOne7",
+        isLatest: true,
+        sections: [
+            {
+                title: "ಹೊಸ ವೈಶಿಷ್ಟ್ಯಗಳು (New Features)",
+                icon: "new",
+                bulletType: "added",
+                items: [
+                    { tag: "NEW", text: "ಆಡುತ್ತಾ ಕಲಿ - ೧ ರಿಂದ ೩ನೇ ತರಗತಿ ಮಕ್ಕಳಿಗೆ ಟೈಪಿಂಗ್ ಇಲ್ಲದ ೫ ಆಟಗಳು, ೧೫ ಮೆಟ್ಟಿಲುಗಳು", tagClass: "tag-new" }
+                ]
+            }
+        ]
+    },
+    {
         version: "3.4.0",
         date: "ನವೆಂಬರ್ ೨೦೨೬",
         author: "VisionOne7",
-        isLatest: true,
+        isLatest: false,
         sections: [
             {
                 title: "ಹೊಸ ವೈಶಿಷ್ಟ್ಯಗಳು (New Features)",

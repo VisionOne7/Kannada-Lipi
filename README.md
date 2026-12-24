@@ -11,7 +11,7 @@
 [**Try it at k-lipi.in**](https://www.k-lipi.in) · [Kids' zone](https://www.k-lipi.in/kids) · [Teachers' guide](https://www.k-lipi.in/teachers) · [Learn & reference](https://www.k-lipi.in/learn)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-3.4.0-D71920.svg)](https://www.k-lipi.in/about)
+[![Version](https://img.shields.io/badge/version-3.5.0-D71920.svg)](https://www.k-lipi.in/about)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 Free and open source, built by [VisionOne7](https://www.visionone7.in) for Karnataka's schools.
@@ -39,6 +39,7 @@ Everything runs in the browser. There are no accounts, no ads and no tracking, a
 - 🗺️ **Code with real Karnataka data:** district population, literacy and area (Census 2011) and a bar chart, e.g. `ಬಾರ್_ಚಾರ್ಟ್(ಹೆಸರುಗಳು, ಸಾಕ್ಷರತೆ)`
 - 🏆 **My learning:** a learning path per topic and badges for what you've mastered
 - 🔎 **Ctrl + K search** for pages, lessons and functions from anywhere
+- 🐢 Play and learn: 15 tap-only game steps for young children (classes 1–3), no typing needed
 - 🔥 A daily challenge with streaks, plus coding games
 - 💡 Friendly errors in simple Kannada, with the faulty line underlined, hints and "did you mean…?"
 - ✍️ Autocomplete for keywords, functions and your own variables, plus a variables panel

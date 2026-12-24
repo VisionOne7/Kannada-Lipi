@@ -6,6 +6,7 @@
 import { LESSONS } from '../data/lessons.js';
 import { TURTLE_LEVELS } from '../data/turtleLevels.js';
 import { TOPICS } from '../data/topics.js';
+import { readSteps } from './play.js';
 
 const read = (key, fallback) => {
     try {
@@ -38,7 +39,7 @@ export function readProgress() {
         lessons, lessonTotal: Object.keys(LESSONS).length,
         kids, kidsTotal: TURTLE_LEVELS.length,
         programs: Array.isArray(programs) ? programs.length : 0,
-        challengeDays, streak, topics,
+        challengeDays, streak, topics, playSteps: readSteps().length,
     };
 }
 
@@ -49,6 +50,7 @@ export const BADGES = [
     { id: 'half', icon: 'Mountain', kn: 'ಅರ್ಧ ದಾರಿ', en: 'Halfway', howKn: '೧೧ ಪಾಠ ಮುಗಿಸಿ', howEn: 'Finish 11 lessons', test: (p) => p.lessons.length >= 11 },
     { id: 'topic', icon: 'Target', kn: 'ವಿಷಯ ಪರಿಣತ', en: 'Topic master', howKn: 'ಒಂದು ವಿಷಯದ ಎಲ್ಲಾ ಪಾಠ ಮುಗಿಸಿ', howEn: 'Finish every lesson in one topic', test: (p) => p.topics.some((t) => t.done === t.total) },
     { id: 'course', icon: 'GraduationCap', kn: 'ಕೋರ್ಸ್ ವೀರ', en: 'Course hero', howKn: 'ಎಲ್ಲಾ ಪಾಠ ಮುಗಿಸಿ', howEn: 'Finish every lesson', test: (p) => p.lessons.length >= p.lessonTotal },
+    { id: 'player', icon: 'Shapes', kn: 'ಆಟಗಾರ', en: 'Player', howKn: 'ಆಡುತ್ತಾ ಕಲಿ: ೫ ಮೆಟ್ಟಿಲು ಹತ್ತಿ', howEn: 'Climb 5 steps in Play and learn', test: (p) => p.playSteps >= 5 },
     { id: 'turtle-friend', icon: 'Turtle', kn: 'ಆಮೆ ಸ್ನೇಹಿ', en: 'Turtle friend', howKn: '೫ ಆಮೆ ಹಂತ ಗೆಲ್ಲಿ', howEn: 'Win 5 turtle levels', test: (p) => p.kids.length >= 5 },
     { id: 'turtle-master', icon: 'Crown', kn: 'ಆಮೆ ಮಾಸ್ಟರ್', en: 'Turtle master', howKn: 'ಎಲ್ಲಾ ಆಮೆ ಹಂತ ಗೆಲ್ಲಿ', howEn: 'Win every turtle level', test: (p) => p.kids.length >= p.kidsTotal },
     { id: 'challenger', icon: 'Flame', kn: 'ಸವಾಲುಗಾರ', en: 'Challenger', howKn: '೫ ದಿನದ ಸವಾಲು ಮುಗಿಸಿ', howEn: 'Solve 5 daily challenges', test: (p) => p.challengeDays >= 5 },

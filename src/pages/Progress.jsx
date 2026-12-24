@@ -2,14 +2,14 @@ import React, { useMemo } from 'react';
 import { NavLink } from 'react-router-dom';
 import {
     Trophy, BookOpen, Turtle, Flame, FolderHeart, ArrowRight, Lock, Award, Footprints, Repeat,
-    Mountain, Target, GraduationCap, Crown, Rocket, Calculator, GitBranch, Type, List, RefreshCw, Clock,
+    Mountain, Target, GraduationCap, Crown, Rocket, Calculator, GitBranch, Type, List, RefreshCw, Clock, Shapes,
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import { readProgress, BADGES } from '../lib/progress';
 import { useLang } from '../lib/i18n';
 import './Progress.css';
 
-const ICONS = { Footprints, Repeat, Mountain, Target, GraduationCap, Turtle, Crown, Flame, FolderHeart, Rocket, Calculator, GitBranch, Type, List, RefreshCw, Clock };
+const ICONS = { Footprints, Repeat, Mountain, Target, GraduationCap, Turtle, Crown, Flame, FolderHeart, Rocket, Calculator, GitBranch, Type, List, RefreshCw, Clock, Shapes };
 const KN = ['೦', '೧', '೨', '೩', '೪', '೫', '೬', '೭', '೮', '೯'];
 
 // A progress ring drawn with SVG: the stroke fills as the topic is completed.

@@ -13,7 +13,7 @@ const BottomNav = () => {
     const tabs = [
         { to: '/', Icon: House, label: t('ಮುಖಪುಟ', 'Home'), active: pathname === '/' },
         { to: '/learn', Icon: BookOpen, label: t('ಕಲಿಯಿರಿ', 'Learn'), active: pathname === '/learn' || pathname === '/progress' },
-        { to: '/kids', Icon: Smile, label: t('ಮಕ್ಕಳು', 'Kids'), active: pathname === '/kids' },
+        { to: '/kids', Icon: Smile, label: t('ಮಕ್ಕಳು', 'Kids'), active: pathname === '/kids' || pathname === '/play' },
         { to: '/karnataka', Icon: Compass, label: t('ಕರ್ನಾಟಕ', 'Karnataka'), active: KARNATAKA_PATHS.includes(pathname) },
     ];
     return (

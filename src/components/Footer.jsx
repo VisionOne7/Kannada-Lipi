@@ -23,6 +23,7 @@ const Footer = () => {
             title: t('ಮಕ್ಕಳು ಮತ್ತು ಶಾಲೆ', 'Kids & schools'),
             links: [
                 ['/kids', t('ಮಕ್ಕಳ ಕೋಡ್ ಲೋಕ', 'Kids zone')],
+                ['/play', t('ಆಡುತ್ತಾ ಕಲಿ', 'Play and learn')],
                 ['/challenge', t('ಇಂದಿನ ಸವಾಲು', 'Daily challenge')],
                 ['/games', t('ಆಟಗಳು', 'Games')],
                 ['/teachers', t('ಶಿಕ್ಷಕರಿಗೆ', 'For teachers')],

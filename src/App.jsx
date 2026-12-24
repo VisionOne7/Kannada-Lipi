@@ -25,6 +25,7 @@ const Games = lazy(() => import('./pages/Games'));
 const DailyChallenge = lazy(() => import('./pages/DailyChallenge'));
 const Certificate = lazy(() => import('./pages/Certificate'));
 const Kids = lazy(() => import('./pages/Kids'));
+const Play = lazy(() => import('./pages/Play'));
 const Teachers = lazy(() => import('./pages/Teachers'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
@@ -131,6 +132,7 @@ function AppShell() {
                         <Route path="/challenge" element={<DailyChallenge />} />
                         <Route path="/certificate" element={<Certificate />} />
                         <Route path="/kids" element={<Kids />} />
+                        <Route path="/play" element={<Play />} />
                         <Route path="/teachers" element={<Teachers />} />
                         <Route path="/assignment" element={<Assignment />} />
                         <Route path="/progress" element={<Progress />} />

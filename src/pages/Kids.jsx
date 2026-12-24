@@ -1,7 +1,7 @@
 import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { useSearchParams, NavLink } from 'react-router-dom';
 import confetti from 'canvas-confetti';
-import { Map as MapIcon, Blocks, Palette, Star, CheckCircle2, ChevronRight, ChevronLeft, Sparkles, GraduationCap, Lightbulb } from 'lucide-react';
+import { Map as MapIcon, Blocks, Palette, Star, CheckCircle2, ChevronRight, ChevronLeft, Sparkles, GraduationCap, Lightbulb, Shapes, ArrowRight } from 'lucide-react';
 import { kannadaLipi } from '../lib/js/interpreter/index.js';
 import { kn } from '../lib/js/interpreter/errors.js';
 import { checkLevel } from '../lib/js/turtleCheck.js';
@@ -10,6 +10,7 @@ import TurtleCanvas from '../components/TurtleCanvas';
 import KidsCodePad from '../components/KidsCodePad';
 import OutputText from '../components/OutputText';
 import './Kids.css';
+import './Play.css';
 
 // Blockly is large, so it only loads when the blocks tab is opened.
 const BlocklyEditor = lazy(() => import('../components/BlocklyEditor'));
@@ -212,6 +213,12 @@ const Kids = () => {
                     <GraduationCap size={18} /> ಶಿಕ್ಷಕರಿಗೆ ಮಾರ್ಗದರ್ಶಿ
                 </NavLink>
             </header>
+
+            <NavLink to="/play" className="kids-play-link">
+                <Shapes size={34} color="#2f9e44" aria-hidden="true" />
+                <span><strong>ಆಡುತ್ತಾ ಕಲಿ · ತರಗತಿ ೧ ರಿಂದ ೩</strong>ಪುಟ್ಟ ಮಕ್ಕಳಿಗೆ ಟೈಪಿಂಗ್ ಇಲ್ಲದ ೫ ಆಟಗಳು</span>
+                <ArrowRight size={24} aria-hidden="true" />
+            </NavLink>
 
             <div className="kids-modes" role="tablist" aria-label="ವಿಧಾನ ಆಯ್ಕೆ">
                 {MODES.map(({ key, label, sub, Icon }) => (

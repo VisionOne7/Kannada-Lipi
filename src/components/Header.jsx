@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { NavLink, useLocation } from 'react-router-dom';
-import { ChevronDown, ArrowRight, Smile, Flame, Gamepad2, Sun, Moon, Compass, Search, Trophy, ALargeSmall, X } from 'lucide-react';
+import { ChevronDown, ArrowRight, Smile, Flame, Gamepad2, Sun, Moon, Compass, Search, Trophy, ALargeSmall, X, Shapes } from 'lucide-react';
 import { UI_EVENTS, emit } from '../lib/ui';
 import { usePref } from '../lib/prefs';
 import { KARNATAKA_SECTIONS, KARNATAKA_PATHS } from '../data/karnatakaSections';
@@ -64,11 +64,12 @@ const Header = () => {
     // Daily challenge + games share one menu entry so the header stays compact.
     const playLinks = (
         <>
+            <NavLink to="/play" className="nav-link" onClick={closeMenu}><Shapes size={15} /> {t('ಆಡುತ್ತಾ ಕಲಿ', 'Play and learn')}</NavLink>
             <NavLink to="/challenge" className="nav-link" onClick={closeMenu}><Flame size={15} /> {t('ಇಂದಿನ ಸವಾಲು', 'Daily challenge')}</NavLink>
             <NavLink to="/games" className="nav-link" onClick={closeMenu}><Gamepad2 size={15} /> {t('ಆಟಗಳು', 'Games')}</NavLink>
         </>
     );
-    const playActive = ['/challenge', '/games'].includes(location.pathname);
+    const playActive = ['/play', '/challenge', '/games'].includes(location.pathname);
     const karnatakaActive = KARNATAKA_PATHS.includes(location.pathname);
 
     const linkHome = <NavLink to="/" className="nav-link" onClick={closeMenu}>{t('ಮುಖಪುಟ', 'Home')}</NavLink>;
