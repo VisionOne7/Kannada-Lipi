@@ -3,7 +3,7 @@
  * turtle command, plus the variables and functions the program itself defines.
  */
 import KannadaLexer from './interpreter/lexer.js';
-import { TURTLE_COMMAND_NAMES } from './interpreter/turtle.js';
+import { PLAIN_BUILTIN_NAMES, SOFT_KEYWORDS } from './interpreter/extras.js';
 import { FUNCTION_CATEGORIES, CONTROL_FLOW } from '../../data/functions.js';
 
 const CONTROL = new Set(['IF', 'ELSE', 'WHILE', 'FOR', 'FROM', 'TO', 'FUNCTION', 'RETURN',
@@ -22,9 +22,10 @@ for (const [word, type] of Object.entries(lexer.keywords)) {
     const kind = CONTROL.has(type) ? 'kw' : VALUES.has(word) ? 'value' : 'fn';
     BUILT_IN.push({ name: word, kind, doc: DOCS.get(word) });
 }
-for (const name of TURTLE_COMMAND_NAMES) {
+for (const name of PLAIN_BUILTIN_NAMES) {
     if (!BUILT_IN.some((b) => b.name === name)) BUILT_IN.push({ name, kind: 'fn', doc: DOCS.get(name) });
 }
+SOFT_KEYWORDS.forEach((name) => BUILT_IN.push({ name, kind: 'kw', doc: DOCS.get(name) }));
 
 const WORD_BEFORE = /[ಀ-೿_][ಀ-೿0-9_]*$/;
 
@@ -43,6 +44,8 @@ function programNames(code) {
         m[2].split(',').map((p) => p.trim()).filter(Boolean).forEach((p) => names.set(p, 'var'));
     }
     for (const m of code.matchAll(/ಪುನರಾವರ್ತನೆ\s+([ಀ-೿_][ಀ-೿0-9_]*)/g)) names.set(m[1], 'var');
+    for (const m of code.matchAll(/ಪ್ರತಿ[ \t]+([ಀ-೿_][ಀ-೿0-9_]*)[^\n:]*ಒಳಗೆ/g)) names.set(m[1], 'var');
+    if (code.includes('ತಪ್ಪಾದರೆ')) names.set('ತಪ್ಪು', 'var');
     return names;
 }
 

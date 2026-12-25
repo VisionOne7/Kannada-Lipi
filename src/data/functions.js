@@ -57,6 +57,7 @@ export const FUNCTION_CATEGORIES = [
         functions: [
             { name: "ಒಟ್ಟು", nameEn: "Length", syntax: "ಒಟ್ಟು(\"ಪಠ್ಯ\")", description: "ಅಕ್ಷರಗಳ ಸಂಖ್ಯೆ", descriptionEn: "Returns character count", example: "ಒಟ್ಟು(\"ಕನ್ನಡ\")", result: "೬" },
             { name: "ಜೋಡಿಸು", nameEn: "Concatenate", syntax: "ಜೋಡಿಸು(\"ಪಠ್ಯ೧\", \"ಪಠ್ಯ೨\")", description: "ಪಠ್ಯಗಳನ್ನು ಜೋಡಿಸುತ್ತದೆ", descriptionEn: "Joins strings", example: "ಜೋಡಿಸು(\"ಜೈ \", \"ಕರ್ನಾಟಕ\")", result: "ಜೈ ಕರ್ನಾಟಕ" },
+            { name: "ಅಕ್ಷರಗಳು", nameEn: "Letters", syntax: "ಅಕ್ಷರಗಳು(\"ಪಠ್ಯ\")", description: "ಪಠ್ಯವನ್ನು ಕನ್ನಡ ಅಕ್ಷರಗಳಾಗಿ ಬಿಡಿಸುತ್ತದೆ; ಒತ್ತಕ್ಷರ ಒಡೆಯುವುದಿಲ್ಲ", descriptionEn: "Splits text into written Kannada letters, keeping conjuncts whole", example: "ಅಕ್ಷರಗಳು(\"ಕನ್ನಡ\")", result: "[ಕ, ನ್ನ, ಡ]" },
             { name: "ಪ್ರತಿಬಿಂಬ", nameEn: "Reverse", syntax: "ಪ್ರತಿಬಿಂಬ(\"ಪಠ್ಯ\")", description: "ಪಠ್ಯವನ್ನು ಹಿಮ್ಮುಖಗೊಳಿಸುತ್ತದೆ", descriptionEn: "Reverses string", example: "ಪ್ರತಿಬಿಂಬ(\"abc\")", result: "cba" },
             { name: "ವಿಭಜಿಸು", nameEn: "Split", syntax: "ವಿಭಜಿಸು(\"ಪಠ್ಯ\", \"ವಿಭಜಕ\")", description: "ಪಠ್ಯವನ್ನು ಪಟ್ಟಿಯಾಗಿ ವಿಭಜಿಸುತ್ತದೆ", descriptionEn: "Splits string into array", example: "ವಿಭಜಿಸು(\"ಅ,ಆ,ಇ\", \",\")", result: "[ಅ, ಆ, ಇ]" },
             { name: "ಬದಲಿಸು", nameEn: "Replace", syntax: "ಬದಲಿಸು(\"ಪಠ್ಯ\", \"ಹುಡುಕು\", \"ಬದಲಿ\")", description: "ಪಠ್ಯವನ್ನು ಬದಲಿಸುತ್ತದೆ", descriptionEn: "Replaces text", example: "ಬದಲಿಸು(\"ಹಲೋ\", \"ಲೋ\", \"ಲ್ಲೋ\")", result: "ಹಲ್ಲೋ" },
@@ -120,6 +121,7 @@ export const FUNCTION_CATEGORIES = [
         functions: [
             { name: "ಸಂಖ್ಯೆಗೆ", nameEn: "To Number", syntax: "ಸಂಖ್ಯೆಗೆ(\"ಪಠ್ಯ\")", description: "ಪಠ್ಯವನ್ನು ಸಂಖ್ಯೆಗೆ ಪರಿವರ್ತಿಸುತ್ತದೆ", descriptionEn: "Converts text to number", example: "ಸಂಖ್ಯೆಗೆ(\"೪೨\")", result: "42" },
             { name: "ಪಠ್ಯಕ್ಕೆ", nameEn: "To String", syntax: "ಪಠ್ಯಕ್ಕೆ(ಮೌಲ್ಯ)", description: "ಮೌಲ್ಯವನ್ನು ಪಠ್ಯಕ್ಕೆ ಪರಿವರ್ತಿಸುತ್ತದೆ", descriptionEn: "Converts value to string", example: "ಪಠ್ಯಕ್ಕೆ(೪೨)", result: "೪೨" },
+            { name: "ಪದದಲ್ಲಿ", nameEn: "In words", syntax: "ಪದದಲ್ಲಿ(ಸಂಖ್ಯೆ)", description: "ಸಂಖ್ಯೆಯನ್ನು ಕನ್ನಡ ಪದಗಳಲ್ಲಿ ಬರೆಯುತ್ತದೆ", descriptionEn: "Writes a number in Kannada words", example: "ಪದದಲ್ಲಿ(೧೯೫೬)", result: "ಒಂದು ಸಾವಿರದ ಒಂಬೈನೂರ ಐವತ್ತಾರು" },
             { name: "ಪ್ರಕಾರ", nameEn: "Type", syntax: "ಪ್ರಕಾರ(ಮೌಲ್ಯ)", description: "ಮೌಲ್ಯದ ಪ್ರಕಾರ ಹಿಂತಿರುಗಿಸುತ್ತದೆ", descriptionEn: "Returns value type", example: "ಪ್ರಕಾರ(೪೨)", result: "ಸಂಖ್ಯೆ" },
             { name: "ಅಂಕಿಗಳು", nameEn: "Digits", syntax: "ಅಂಕಿಗಳು(ಸಂಖ್ಯೆ)", description: "ಸಂಖ್ಯೆಯ ಅಂಕಿಗಳನ್ನು ಪಟ್ಟಿಯಾಗಿ ಹಿಂತಿರುಗಿಸುತ್ತದೆ", descriptionEn: "Extracts digits of a number into an array", example: "ಅಂಕಿಗಳು(೧೨೩)", result: "[೧, ೨, ೩]" },
             { name: "ಸಂಖ್ಯೆಯೇ", nameEn: "Is Number", syntax: "ಸಂಖ್ಯೆಯೇ(ಮೌಲ್ಯ)", description: "ಮೌಲ್ಯವು ಸಂಖ್ಯೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸುತ್ತದೆ", descriptionEn: "Checks if value is a number", example: "ಸಂಖ್ಯೆಯೇ(೪೨)", result: "ಸತ್ಯ" }
@@ -172,12 +174,26 @@ export const FUNCTION_CATEGORIES = [
             { name: "ಪೆನ್_ಮೇಲೆ", nameEn: "Pen up", syntax: "ಪೆನ್_ಮೇಲೆ()", description: "ಗೆರೆ ಎಳೆಯದೆ ಚಲಿಸಲು", descriptionEn: "Move without drawing", example: "ಪೆನ್_ಮೇಲೆ()", result: "-" },
             { name: "ಪೆನ್_ಕೆಳಗೆ", nameEn: "Pen down", syntax: "ಪೆನ್_ಕೆಳಗೆ()", description: "ಮತ್ತೆ ಗೆರೆ ಎಳೆಯಲು", descriptionEn: "Start drawing again", example: "ಪೆನ್_ಕೆಳಗೆ()", result: "-" },
             { name: "ವೃತ್ತ", nameEn: "Circle", syntax: "ವೃತ್ತ(ತ್ರಿಜ್ಯ, \"ತುಂಬು_ಬಣ್ಣ\")", description: "ಆಮೆ ಇರುವಲ್ಲಿ ವೃತ್ತ ಬಿಡಿಸುತ್ತದೆ; ಎರಡನೇ ಮೌಲ್ಯ ಐಚ್ಛಿಕ", descriptionEn: "Circle centred on the turtle; fill colour optional", example: "ವೃತ್ತ(೪೦, \"ಹಳದಿ\")", result: "ವೃತ್ತ" },
+            { name: "ಚೌಕ", nameEn: "Square", syntax: "ಚೌಕ(ಬದಿ, \"ತುಂಬು_ಬಣ್ಣ\")", description: "ಆಮೆಯ ಸುತ್ತ ಚೌಕ ಬಿಡಿಸುತ್ತದೆ; ಬಣ್ಣ ಐಚ್ಛಿಕ", descriptionEn: "Square centred on the turtle; the fill colour is optional", example: "ಚೌಕ(೮೦, \"ಹಳದಿ\")", result: "ಚೌಕ" },
+            { name: "ಆಯತ", nameEn: "Rectangle", syntax: "ಆಯತ(ಅಗಲ, ಎತ್ತರ, \"ತುಂಬು_ಬಣ್ಣ\")", description: "ಆಮೆಯ ಸುತ್ತ ಆಯತ ಬಿಡಿಸುತ್ತದೆ", descriptionEn: "Rectangle centred on the turtle", example: "ಆಯತ(೧೨೦, ೬೦, \"ಕೆಂಪು\")", result: "ಆಯತ" },
+            { name: "ತ್ರಿಕೋನ", nameEn: "Triangle", syntax: "ತ್ರಿಕೋನ(ಬದಿ, \"ತುಂಬು_ಬಣ್ಣ\")", description: "ಮೂರು ಸಮ ಬದಿಗಳ ತ್ರಿಕೋನ", descriptionEn: "Triangle with three equal sides", example: "ತ್ರಿಕೋನ(೮೦, \"ಹಸಿರು\")", result: "ತ್ರಿಕೋನ" },
+            { name: "ನಕ್ಷತ್ರ", nameEn: "Star", syntax: "ನಕ್ಷತ್ರ(ಗಾತ್ರ, \"ತುಂಬು_ಬಣ್ಣ\")", description: "ಐದು ಮೂಲೆಯ ನಕ್ಷತ್ರ", descriptionEn: "Five-pointed star", example: "ನಕ್ಷತ್ರ(೮೦, \"ಹಳದಿ\")", result: "ನಕ್ಷತ್ರ" },
             { name: "ಚುಕ್ಕೆ", nameEn: "Dot", syntax: "ಚುಕ್ಕೆ(ಗಾತ್ರ)", description: "ಆಮೆ ಇರುವಲ್ಲಿ ಚುಕ್ಕೆ ಇಡುತ್ತದೆ", descriptionEn: "Draws a dot", example: "ಚುಕ್ಕೆ(೧೦)", result: "ಚುಕ್ಕೆ" },
             { name: "ಹೋಗು", nameEn: "Go to", syntax: "ಹೋಗು(x, y)", description: "ನಿರ್ದಿಷ್ಟ ಸ್ಥಾನಕ್ಕೆ ಹೋಗುತ್ತದೆ (ಮಧ್ಯ = ೦, ೦)", descriptionEn: "Moves to a point; centre is (0, 0)", example: "ಹೋಗು(೫೦, -೫೦)", result: "-" },
             { name: "ದಿಕ್ಕು", nameEn: "Heading", syntax: "ದಿಕ್ಕು(ಡಿಗ್ರಿ)", description: "ಆಮೆಯ ದಿಕ್ಕು ನಿಗದಿ (೦ = ಮೇಲೆ)", descriptionEn: "Sets heading; 0 points up", example: "ದಿಕ್ಕು(೯೦)", result: "-" },
             { name: "ಮನೆಗೆ", nameEn: "Home", syntax: "ಮನೆಗೆ()", description: "ಮಧ್ಯಕ್ಕೆ ಹಿಂತಿರುಗಿ ಮೇಲಕ್ಕೆ ಮುಖ ಮಾಡುತ್ತದೆ", descriptionEn: "Back to the centre, facing up", example: "ಮನೆಗೆ()", result: "-" },
             { name: "ಹಿನ್ನೆಲೆ", nameEn: "Background", syntax: "ಹಿನ್ನೆಲೆ(\"ಬಣ್ಣ\")", description: "ಕ್ಯಾನ್ವಾಸ್ ಹಿನ್ನೆಲೆ ಬಣ್ಣ", descriptionEn: "Canvas background colour", example: "ಹಿನ್ನೆಲೆ(\"ಕಪ್ಪು\")", result: "-" },
             { name: "ಆಮೆ_ಮರೆಮಾಡು", nameEn: "Hide turtle", syntax: "ಆಮೆ_ಮರೆಮಾಡು()", description: "ಚಿತ್ರದಲ್ಲಿ ಆಮೆಯನ್ನು ಮರೆಮಾಡುತ್ತದೆ", descriptionEn: "Hides the turtle", example: "ಆಮೆ_ಮರೆಮಾಡು()", result: "-" }
+        ]
+    },
+    {
+        id: "music",
+        name: "ಸಂಗೀತ",
+        nameEn: "Music",
+        iconKey: "Music",
+        functions: [
+            { name: "ಸ್ವರ_ನುಡಿಸು", nameEn: "Play swaras", syntax: "ಸ್ವರ_ನುಡಿಸು(\"ಸ ರಿ ಗ\", ಸೆಕೆಂಡ್)", description: "ಸ್ವರಗಳನ್ನು ನುಡಿಸುತ್ತದೆ. ' ಮೇಲಿನ ಸ್ಥಾಯಿ, . ಕೆಳಗಿನ ಸ್ಥಾಯಿ, ಅಲ್ಪವಿರಾಮ ಸ್ವರವನ್ನು ಎಳೆಯುತ್ತದೆ, - ವಿರಾಮ", descriptionEn: "Plays swaras. ' is the upper octave, . the lower octave, a comma holds the note and - is a rest", example: "ಸ್ವರ_ನುಡಿಸು(\"ಸ ರಿ ಗ ಮ ಪ ದ ನಿ ಸ'\", ೦.೪)", result: "♪ ಸ ರಿ ಗ ಮ ಪ ದ ನಿ ಸ'" },
+            { name: "ರಾಗ", nameEn: "Raga", syntax: "ರಾಗ(\"ಹೆಸರು\")", description: "ಮುಂದಿನ ಸ್ವರಗಳ ರಾಗ: ಶಂಕರಾಭರಣ, ಮಾಯಾಮಾಳವಗೌಳ, ಕಲ್ಯಾಣಿ, ಮೋಹನ, ಹಂಸಧ್ವನಿ", descriptionEn: "Raga for the notes that follow: Shankarabharana, Mayamalavagowla, Kalyani, Mohana or Hamsadhwani", example: "ರಾಗ(\"ಮೋಹನ\")", result: "-" }
         ]
     },
     {
@@ -230,11 +246,13 @@ export const OPERATORS = {
 export const CONTROL_FLOW = {
     conditionals: [
         { name: "ಆದರೆ", nameEn: "if", syntax: "ಆದರೆ ಷರತ್ತು : ಕ್ರಿಯೆ", description: "ಷರತ್ತು ಸತ್ಯವಾದರೆ ಕ್ರಿಯೆ ನಡೆಸುತ್ತದೆ", example: "ಆದರೆ ಅ > ೧೦ : ಮುದ್ರಿಸು(\"ದೊಡ್ಡದು\")" },
-        { name: "ಇಲ್ಲವಾದರೆ", nameEn: "else", syntax: "ಇಲ್ಲವಾದರೆ? ಕ್ರಿಯೆ", description: "ಷರತ್ತು ಸುಳ್ಳಾದರೆ ಕ್ರಿಯೆ ನಡೆಸುತ್ತದೆ", example: "ಇಲ್ಲವಾದರೆ? ಮುದ್ರಿಸು(\"ಚಿಕ್ಕದು\")" }
+        { name: "ಇಲ್ಲವಾದರೆ", nameEn: "else", syntax: "ಇಲ್ಲವಾದರೆ? ಕ್ರಿಯೆ", description: "ಷರತ್ತು ಸುಳ್ಳಾದರೆ ಕ್ರಿಯೆ ನಡೆಸುತ್ತದೆ", example: "ಇಲ್ಲವಾದರೆ? ಮುದ್ರಿಸು(\"ಚಿಕ್ಕದು\")" },
+        { name: "ಪ್ರಯತ್ನಿಸು", nameEn: "try", syntax: "ಪ್ರಯತ್ನಿಸು : { ... } ತಪ್ಪಾದರೆ : { ... }", description: "ಒಳಗಿನ ಕೋಡ್‌ನಲ್ಲಿ ದೋಷ ಬಂದರೆ ಪ್ರೋಗ್ರಾಂ ನಿಲ್ಲದೆ ತಪ್ಪಾದರೆ ಭಾಗ ನಡೆಯುತ್ತದೆ. ದೋಷದ ಸಂದೇಶ ತಪ್ಪು ಎಂಬ ವೇರಿಯಬಲ್‌ನಲ್ಲಿ ಇರುತ್ತದೆ", example: "ಪ್ರಯತ್ನಿಸು : ಮುದ್ರಿಸು(೧೦ / ೦) ತಪ್ಪಾದರೆ : ಮುದ್ರಿಸು(ತಪ್ಪು)" }
     ],
     loops: [
         { name: "ಪುನರಾವರ್ತನೆ", nameEn: "for loop", syntax: "ಪುನರಾವರ್ತನೆ ವೇರಿ ಆರಂಭ ರಿಂದ ಅಂತ್ಯ ವರೆಗೆ : ಕ್ರಿಯೆ", description: "ನಿರ್ದಿಷ್ಟ ಸಂಖ್ಯೆಯ ಪುನರಾವರ್ತನೆ. ಅದೇ ಸಾಲಿನ ಎಲ್ಲಾ ಆಜ್ಞೆಗಳು ಪುನರಾವರ್ತನೆಯಾಗುತ್ತವೆ. ಹಳೆಯ ಕ್ರಮ (ಇ ರಿಂದ ೧ ವರೆಗೆ ೧೦) ಸಹ ಕೆಲಸ ಮಾಡುತ್ತದೆ.", example: "ಪುನರಾವರ್ತನೆ ಇ ೧ ರಿಂದ ೪ ವರೆಗೆ : ಮುಂದೆ(೧೦೦) ಬಲಕ್ಕೆ(೯೦)" },
         { name: "ಆವರ್ತನೆ", nameEn: "while loop", syntax: "ಆವರ್ತನೆ ಷರತ್ತು : ಕ್ರಿಯೆ", description: "ಷರತ್ತು ಸತ್ಯವಾಗಿರುವವರೆಗೆ ಪುನರಾವರ್ತನೆ", example: "ಆವರ್ತನೆ ಇ < ೧೦ : ಇ = ಇ + ೧" },
+        { name: "ಪ್ರತಿ", nameEn: "for each", syntax: "ಪ್ರತಿ ವೇರಿ ಪಟ್ಟಿ ಒಳಗೆ : ಕ್ರಿಯೆ", description: "ಪಟ್ಟಿಯ ಪ್ರತಿ ಅಂಶಕ್ಕೂ (ಅಥವಾ ಪಠ್ಯದ ಪ್ರತಿ ಅಕ್ಷರಕ್ಕೂ) ಕ್ರಿಯೆ ನಡೆಸುತ್ತದೆ", example: "ಪ್ರತಿ ಹಣ್ಣು [\"ಮಾವು\", \"ಬಾಳೆ\"] ಒಳಗೆ : ಮುದ್ರಿಸು(ಹಣ್ಣು)" },
         { name: "{ }", nameEn: "block", syntax: "... : {\n  ಸಾಲು ೧\n  ಸಾಲು ೨\n}", description: "ಹಲವು ಸಾಲುಗಳನ್ನು { } ಒಳಗೆ ಇಡಿ. ಆದರೆ, ಇಲ್ಲವಾದರೆ, ಲೂಪ್ ಮತ್ತು ಕಾರ್ಯಗಳಲ್ಲಿ ಬಳಸಬಹುದು.", example: "ಪುನರಾವರ್ತನೆ ನ ೧ ರಿಂದ ೩ ವರೆಗೆ: {\n  ಮುದ್ರಿಸು(ನ)\n  ಮುದ್ರಿಸು(ನ * ನ)\n}" }
     ]
 };

@@ -10,13 +10,20 @@
 const CELL = 10;   // grid size in canvas units
 const STEP = 3;    // sampling distance along a line
 
+// The sides of a closed shape as plain lines.
+const sidesOf = (c) => c.points.map(([x1, y1], i) => {
+    const [x2, y2] = c.points[(i + 1) % c.points.length];
+    return { type: 'line', x1, y1, x2, y2 };
+});
+
 function cellsOf(turtle, mirror = false) {
     const cells = new Set();
     const add = (x, y) => {
         const mx = mirror ? -x : x;
         cells.add(`${Math.round(mx / CELL)},${Math.round(y / CELL)}`);
     };
-    for (const c of (turtle && turtle.commands) || []) {
+    const commands = ((turtle && turtle.commands) || []).flatMap((c) => (c.type === 'poly' ? sidesOf(c) : [c]));
+    for (const c of commands) {
         if (c.type === 'line') {
             const len = Math.hypot(c.x2 - c.x1, c.y2 - c.y1);
             const n = Math.max(1, Math.ceil(len / STEP));

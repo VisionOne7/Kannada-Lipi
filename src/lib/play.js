@@ -36,11 +36,19 @@ export const setSoundOn = (on) => { try { localStorage.setItem(SOUND_KEY, on ? '
 // Short notes made in the browser, so there are no sound files to download.
 const TUNES = { tap: [523], good: [659, 784], oops: [330, 294], win: [523, 659, 784, 1047] };
 let audio = null;
-export function playSound(name) {
-    if (!soundOn()) return;
+/** The page's one audio context, or null when the device has no audio. */
+export function getAudio() {
     try {
         audio = audio || new (window.AudioContext || window.webkitAudioContext)();
         if (audio.state === 'suspended') audio.resume();
+        return audio;
+    } catch {
+        return null;
+    }
+}
+export function playSound(name) {
+    if (!soundOn() || !getAudio()) return;
+    try {
         TUNES[name].forEach((freq, i) => {
             const at = audio.currentTime + i * 0.11;
             const osc = audio.createOscillator();

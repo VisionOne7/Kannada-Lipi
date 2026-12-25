@@ -92,7 +92,7 @@ class KannadaParser {
         const colonLine = (this.tokens[this.pos - 1] || {}).line;
         const body = [];
         while (!this.match('EOF') && !this.match('RBRACE') && !this.match('ELSE')
-            && (body.length === 0 || this.current().line === colonLine)) {
+            && !this.atSoftBlock('ತಪ್ಪಾದರೆ') && (body.length === 0 || this.current().line === colonLine)) {
             body.push(this.parseStatement());
         }
         return body;
@@ -138,6 +138,18 @@ class KannadaParser {
             return this.parseForLoop();
         }
 
+        // For-each loop: ಪ್ರತಿ ಹಣ್ಣು ಹಣ್ಣುಗಳು ಒಳಗೆ: ...
+        // ಪ್ರತಿ is not reserved, so it still works as a variable name elsewhere.
+        const next = this.peek();
+        if (this.isWord('ಪ್ರತಿ') && next.line === this.current().line && this.isAssignableName(next)) {
+            return this.parseForEach();
+        }
+
+        // Try / catch: ಪ್ರಯತ್ನಿಸು: { ... } ತಪ್ಪಾದರೆ: { ... }
+        if (this.atSoftBlock('ಪ್ರಯತ್ನಿಸು')) {
+            return this.parseTry();
+        }
+
         // Function definition
         if (this.match('FUNCTION')) {
             return this.parseFunctionDef();
@@ -160,6 +172,35 @@ class KannadaParser {
 
         // Expression statement (print, function call, etc.)
         return this.parseExpression();
+    }
+
+    isWord(word, token = this.current()) {
+        return token.type === 'IDENTIFIER' && token.value === word;
+    }
+
+    // A word that starts a block here, i.e. is directly followed by ':'
+    atSoftBlock(word) {
+        return this.isWord(word) && this.peek().type === 'COLON';
+    }
+
+    parseForEach() {
+        this.advance(); // ಪ್ರತಿ
+        const variable = this.expectName();
+        const list = this.parseExpression();
+        if (!this.isWord('ಒಳಗೆ')) this.expect('IN');
+        this.advance();
+        this.expect('COLON');
+        return { type: 'ForEach', variable, list, body: this.parseInlineOrBlock() };
+    }
+
+    parseTry() {
+        this.advance(); // ಪ್ರಯತ್ನಿಸು
+        this.expect('COLON');
+        const body = this.parseInlineOrBlock();
+        if (!this.atSoftBlock('ತಪ್ಪಾದರೆ')) this.expect('CATCH');
+        this.advance();
+        this.expect('COLON');
+        return { type: 'Try', body, handler: this.parseInlineOrBlock() };
     }
 
     // A token can name a variable if it's an IDENTIFIER, or a Kannada keyword

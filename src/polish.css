@@ -109,7 +109,8 @@
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+        /* Not a tiny duration: that delays inherited values by a frame per nested level */
+        transition: none !important;
         scroll-behavior: auto !important;
     }
     .reveal { animation: none !important; opacity: 1; transform: none; }

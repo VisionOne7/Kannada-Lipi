@@ -1,0 +1,96 @@
+/* History: who ruled when, then five eras with key dates */
+.tl-page { --tl-mark: var(--k-red); }
+[data-theme='dark'] .tl-page { --tl-mark: var(--k-yellow); }
+.tl-page a:focus-visible { outline: 2px solid var(--k-red); outline-offset: 2px; border-radius: 6px; }
+.tl-lead { margin: -8px 0 var(--gap-md); color: var(--text-secondary); }
+
+/* Reigns on a shared scale of years */
+.tl-chart { padding: 14px 20px; border: 1px solid var(--border-glass-color); border-radius: var(--radius-lg); background: var(--ec-surface); }
+.tl-chart ul { list-style: none; margin: 0; padding: 0; }
+.tl-chart li a, .tl-axis { display: grid; grid-template-columns: 190px 1fr 130px; gap: 16px; align-items: center; }
+.tl-chart li a { min-height: 32px; border-radius: 6px; color: var(--text-primary); font-size: 0.92rem; text-decoration: none; }
+.tl-chart li a:hover { background: var(--glass-yellow); }
+.tl-name { font-weight: 600; }
+.tl-years { text-align: right; font-size: 0.86rem; color: var(--text-secondary); }
+.tl-track {
+    position: relative;
+    align-self: stretch;
+    --line: var(--border-glass-color);
+    /* a line at 400, 800, 1200 and 1600 */
+    background:
+        linear-gradient(var(--line), var(--line)) 5.88% 0 / 1px 100% no-repeat,
+        linear-gradient(var(--line), var(--line)) 29.41% 0 / 1px 100% no-repeat,
+        linear-gradient(var(--line), var(--line)) 52.94% 0 / 1px 100% no-repeat,
+        linear-gradient(var(--line), var(--line)) 76.47% 0 / 1px 100% no-repeat;
+}
+.tl-track > span { position: absolute; top: 50%; height: 10px; margin-top: -5px; border-radius: 4px; background: var(--tl-mark); }
+.tl-axis > span { grid-column: 2; position: relative; height: 22px; }
+.tl-axis i { position: absolute; transform: translateX(-50%); font-style: normal; font-size: 0.78rem; color: var(--text-muted); }
+
+/* Eras: menu on the left, entries on a line */
+.tl-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 48px; align-items: start; }
+.tl-nav { position: sticky; top: 140px; display: flex; flex-direction: column; gap: 2px; }
+.tl-nav a { padding: 8px 12px; border-left: 3px solid var(--border-glass-color); color: var(--text-secondary); font-size: 0.93rem; font-weight: 600; line-height: 1.45; text-decoration: none; }
+.tl-nav small { display: block; font-size: 0.78rem; font-weight: 400; color: var(--text-muted); }
+.tl-nav a:hover { color: var(--text-primary); }
+.tl-nav a[aria-current] { border-color: var(--k-red); background: var(--glass-red); color: var(--text-primary); }
+
+.tl-era, .tl-era li { scroll-margin-top: 140px; }
+.tl-era + .tl-era { margin-top: 20px; }
+.tl-era > h2 { margin: 0 0 20px; font-size: 1.4rem; line-height: 1.4; color: var(--text-primary); }
+.tl-era > h2 small { margin-left: 6px; font-size: 0.9rem; font-weight: 500; color: var(--text-secondary); }
+.tl-era ol { list-style: none; margin: 0; padding: 0; }
+.tl-era li {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 12px 28px;
+    align-items: start;
+    padding: 0 0 40px 32px;
+}
+.tl-era li::before { content: ''; position: absolute; left: 6px; top: 6px; bottom: -6px; width: 2px; background: var(--border-glass-color); }
+.tl-era li:last-child::before { bottom: 20px; }
+.tl-era li::after { content: ''; position: absolute; left: 0; top: 5px; width: 14px; height: 14px; border: 3px solid var(--k-red); border-radius: 50%; background: var(--k-yellow); }
+.tl-no-photo .tl-text, .tl-dates, .tl-places { grid-column: 1 / -1; }
+.tl-period { display: block; font-size: 0.92rem; font-weight: 700; line-height: 1.5; color: var(--accent-text); }
+.tl-era h3 { margin: 2px 0 6px; font-size: 1.2rem; line-height: 1.4; color: var(--text-primary); }
+.tl-era p { margin: 0; color: var(--text-secondary); }
+.tl-era .tl-meta { display: flex; flex-wrap: wrap; gap: 2px 20px; margin-top: 10px; font-size: 0.9rem; }
+.tl-meta b { color: var(--text-primary); }
+.tl-meta svg, .tl-places svg { vertical-align: -2px; color: var(--tl-mark); }
+.tl-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-md); }
+#ganga .tl-photo { object-position: top; }
+.tl-photo.tl-face { width: 170px; aspect-ratio: 1; justify-self: end; }
+
+.tl-dates[open] > summary { display: none; }
+.tl-dates summary { padding: 9px 0; font-size: 0.94rem; font-weight: 700; color: var(--accent-text); cursor: pointer; }
+.tl-era dl { margin: 0; border-top: 1px solid var(--border-glass-color); }
+.tl-era dl > div { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--border-glass-color); font-size: 0.94rem; line-height: 1.65; }
+.tl-era dt { font-weight: 700; color: var(--text-primary); }
+.tl-era dd { margin: 0; color: var(--text-secondary); }
+.tl-era .tl-places { font-size: 0.9rem; }
+.tl-places a { display: inline-block; margin-right: 12px; font-weight: 600; color: var(--accent-text); text-underline-offset: 3px; }
+
+.tl-notes { display: flex; flex-direction: column; gap: 6px; margin-bottom: var(--gap-lg); padding-top: var(--gap-md); border-top: 1px solid var(--border-glass-color); font-size: 0.88rem; color: var(--text-secondary); }
+.tl-notes p { margin: 0; }
+.tl-notes p a { margin-right: 14px; color: inherit; }
+
+@media (max-width: 960px) {
+    .tl-layout { grid-template-columns: 1fr; gap: var(--gap-lg); }
+    .tl-nav a[aria-current] { border-color: var(--border-glass-color); background: none; color: var(--text-secondary); }
+    .tl-nav { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+}
+@media (max-width: 640px) {
+    .tl-dates[open] > summary { display: list-item; }
+    .tl-chart { padding: 12px 14px; }
+    .tl-chart li a { grid-template-columns: 1fr auto; gap: 0 10px; padding: 5px 0; }
+    .tl-track { grid-column: 1 / -1; grid-row: 2; height: 16px; }
+    .tl-axis { display: block; }
+    .tl-axis > span { display: block; }
+    .tl-axis i:last-child { transform: translateX(-100%); }
+    .tl-nav { grid-template-columns: 1fr; }
+    .tl-era li { grid-template-columns: minmax(0, 1fr); padding: 0 0 36px 26px; }
+    .tl-photo.tl-face { width: 130px; justify-self: start; }
+    .tl-era dl > div { grid-template-columns: 1fr; gap: 0; }
+    .tl-era > h2 small { display: block; margin-left: 0; }
+}

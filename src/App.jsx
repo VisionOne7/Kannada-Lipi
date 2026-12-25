@@ -11,13 +11,14 @@ import { usePref, applyTextSize } from './lib/prefs';
 import { UI_EVENTS } from './lib/ui';
 import { pageFor } from './data/pages';
 import KarnatakaNav from './components/KarnatakaNav';
-import { KARNATAKA_PATHS } from './data/karnatakaSections';
+import { isKarnatakaPath } from './data/karnatakaSections';
 
 // Pages load on demand, so the first visit downloads only what it needs.
 // Home stays in the main bundle because most visits start there.
 const KarnatakaHub = lazy(() => import('./pages/KarnatakaHub'));
 const Karnataka = lazy(() => import('./pages/Karnataka'));
-const KarnatakaLinks = lazy(() => import('./pages/KarnatakaLinks'));
+const Timeline = lazy(() => import('./pages/Timeline'));
+const District = lazy(() => import('./pages/District'));
 const Learn = lazy(() => import('./pages/Learn'));
 const About = lazy(() => import('./pages/About'));
 const NotFound = lazy(() => import('./pages/NotFound'));
@@ -29,13 +30,10 @@ const Play = lazy(() => import('./pages/Play'));
 const Teachers = lazy(() => import('./pages/Teachers'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
-const Schemes = lazy(() => import('./pages/Schemes'));
-const Wonders = lazy(() => import('./pages/Wonders'));
+const Services = lazy(() => import('./pages/Services'));
 const DistrictStats = lazy(() => import('./pages/DistrictStats'));
 const Quiz = lazy(() => import('./pages/Quiz'));
 const Economy = lazy(() => import('./pages/Economy'));
-const StudentResources = lazy(() => import('./pages/StudentResources'));
-const EServices = lazy(() => import('./pages/EServices'));
 const Embed = lazy(() => import('./pages/Embed'));
 const Assignment = lazy(() => import('./pages/Assignment'));
 const Progress = lazy(() => import('./pages/Progress'));
@@ -62,7 +60,8 @@ function PageLoader() {
 function usePageTitle(pathname) {
     const { t } = useLang();
     useEffect(() => {
-        const page = pageFor(pathname);
+        const district = pathname.startsWith('/districts/');
+        const page = pageFor(district ? '/districts' : pathname);
         const name = page ? t(page.kn, page.en) : t('ಪುಟ ಸಿಗಲಿಲ್ಲ', 'Page not found');
         document.title = pathname === '/' ? t('ಕನ್ನಡ ಲಿಪಿ — ಕನ್ನಡದಲ್ಲಿ ಕೋಡ್ ಮಾಡಿ', 'K-Lipi — code in Kannada') : `${name} · ಕನ್ನಡ ಲಿಪಿ`;
     }, [pathname, t]);
@@ -118,13 +117,13 @@ function AppShell() {
             <a href="#main" className="skip-link">ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ</a>
             <Header />
             <main className="main-content" id="main" tabIndex={-1}>
-                {KARNATAKA_PATHS.includes(location.pathname) && <KarnatakaNav />}
+                {isKarnatakaPath(location.pathname) && <KarnatakaNav />}
                 <Suspense fallback={<PageLoader />}>
                     <Routes>
                         <Route path="/" element={<Home />} />
                         <Route path="/karnataka" element={<KarnatakaHub />} />
                         <Route path="/karnataka/culture" element={<Karnataka />} />
-                        <Route path="/links" element={<KarnatakaLinks />} />
+                        <Route path="/karnataka/timeline" element={<Timeline />} />
                         <Route path="/learn" element={<Learn />} />
                         {/* Examples and Help now live inside the learning hub */}
                         <Route path="/examples" element={<Navigate to="/learn?tab=examples" replace />} />
@@ -141,13 +140,16 @@ function AppShell() {
                         <Route path="/terms" element={<Terms />} />
                         <Route path="/help" element={<Navigate to="/learn?tab=reference" replace />} />
                         <Route path="/about" element={<About />} />
-                        <Route path="/schemes" element={<Schemes />} />
-                        <Route path="/wonders" element={<Wonders />} />
+                        <Route path="/services" element={<Services />} />
+                        {/* Four pages of official links became one, and the wonders joined the culture page */}
+                        <Route path="/schemes" element={<Navigate to="/services?topic=schemes" replace />} />
+                        <Route path="/student-resources" element={<Navigate to="/services?topic=students" replace />} />
+                        <Route path="/links" element={<Navigate to="/services" replace />} />
+                        <Route path="/wonders" element={<Navigate to="/karnataka/culture?s=wonders" replace />} />
                         <Route path="/districts" element={<DistrictStats />} />
+                        <Route path="/districts/:slug" element={<District />} />
                         <Route path="/quiz" element={<Quiz />} />
                         <Route path="/economy" element={<Economy />} />
-                        <Route path="/student-resources" element={<StudentResources />} />
-                        <Route path="/services" element={<EServices />} />
                         <Route path="*" element={<NotFound />} />
                     </Routes>
                 </Suspense>

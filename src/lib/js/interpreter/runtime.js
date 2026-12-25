@@ -3,6 +3,10 @@
  */
 import KannadaLexer from './lexer.js';
 import { createTurtle, TURTLE_COMMANDS } from './turtle.js';
+import { createMusic } from './music.js';
+import { EXTRA_FUNCTIONS } from './extras.js';
+import { lettersOf, reverseText } from './kannadaWords.js';
+import { friendlyError } from './errors.js';
 import { DISTRICTS } from '../../../data/districtStats.js';
 
 const KN_TO_ASCII = { '೦': '0', '೧': '1', '೨': '2', '೩': '3', '೪': '4', '೫': '5', '೬': '6', '೭': '7', '೮': '8', '೯': '9' };
@@ -23,6 +27,8 @@ function findDistrict(name) {
     throw new Error(`"${name}" ಎಂಬ ಜಿಲ್ಲೆ ಸಿಗಲಿಲ್ಲ. ಎಲ್ಲಾ ಹೆಸರುಗಳಿಗೆ ಜಿಲ್ಲೆ_ಪಟ್ಟಿ() ನೋಡಿ`);
 }
 
+// Safety limits must always stop the program, so ಪ್ರಯತ್ನಿಸು never catches them.
+const isLimitError = (e) => e instanceof RangeError || /ಅನಂತ ಲೂಪ್|ತುಂಬಾ ದೊಡ್ಡ|ಅತಿ ಹೆಚ್ಚು ಬಾರಿ/.test(e.message);
 
 class KannadaRuntime {
     constructor() {
@@ -59,6 +65,7 @@ class KannadaRuntime {
         this.variables = {};
         this.functions = {};
         this.turtle = createTurtle();
+        this.music = createMusic();
         this.currentLine = null;
         this.callDepth = 0;
 
@@ -98,6 +105,10 @@ class KannadaRuntime {
                 return this.executeWhile(node);
             case 'For':
                 return this.executeFor(node);
+            case 'ForEach':
+                return this.executeForEach(node);
+            case 'Try':
+                return this.executeTry(node);
             case 'FunctionDef':
                 return this.executeFunctionDef(node);
             case 'IndexAssignment':
@@ -195,6 +206,44 @@ class KannadaRuntime {
             }
         }
 
+        return result;
+    }
+
+    /** Repeat the body for every item of a list, letter of a text or key of a dictionary. */
+    executeForEach(node) {
+        const source = this.evaluate(node.list);
+        const items = Array.isArray(source) ? [...source]
+            : source instanceof Map ? [...source.keys()]
+                : typeof source === 'string' ? lettersOf(source) : null;
+        if (!items) throw new Error('ಪ್ರತಿ ... ಒಳಗೆ ಲೂಪ್‌ಗೆ ಪಟ್ಟಿ, ಪಠ್ಯ ಅಥವಾ ನಿಘಂಟು ಬೇಕು');
+        let result = null;
+        for (const item of items) {
+            this.variables[node.variable] = item;
+            try {
+                for (const stmt of node.body) result = this.execute(stmt);
+            } catch (e) {
+                if (e.message === '__BREAK__') break;
+                if (e.message === '__CONTINUE__') continue;
+                throw e;
+            }
+        }
+        return result;
+    }
+
+    /** Run the body; if it fails, put the reason in ತಪ್ಪು and run the handler. */
+    executeTry(node) {
+        let result = null;
+        try {
+            for (const stmt of node.body) result = this.execute(stmt);
+            return result;
+        } catch (e) {
+            const isError = e instanceof Error && e.message !== '__BREAK__' && e.message !== '__CONTINUE__';
+            if (!isError || isLimitError(e)) throw e;
+            // An error inside a function leaves its local variables behind: go back to ours.
+            if (e.callerVariables) this.variables = e.callerVariables;
+            this.variables['ತಪ್ಪು'] = friendlyError(e.message, { names: Object.keys(this.variables) }).message;
+        }
+        for (const stmt of node.handler) result = this.execute(stmt);
         return result;
     }
 
@@ -414,7 +463,7 @@ class KannadaRuntime {
             case 'STR_LENGTH':
                 return this.toKannada(String(args[0]).length);
             case 'REVERSE':
-                return String(args[0]).split('').reverse().join('');
+                return reverseText(args[0]);
             case 'SUBSTRING':
                 const str = String(args[0]);
                 const start = Number(args[1]) || 0;
@@ -635,7 +684,7 @@ class KannadaRuntime {
                 if (Array.isArray(args[0])) {
                     return [...args[0]].reverse();
                 }
-                return String(args[0]).split('').reverse().join('');
+                return reverseText(args[0]);
             case 'PAD':
                 if (args.length < 2) throw new Error('ಪ್ಯಾಡ್ ಕಾರ್ಯಕ್ಕೆ ಪಠ್ಯ ಮತ್ತು ಉದ್ದ ಬೇಕು');
                 const padStr = String(args[0]);
@@ -746,6 +795,10 @@ class KannadaRuntime {
                 if (name in TURTLE_COMMANDS) {
                     TURTLE_COMMANDS[name](this.turtle, args);
                     return null;
+                }
+
+                if (Object.hasOwn(EXTRA_FUNCTIONS, name)) {
+                    return EXTRA_FUNCTIONS[name](this, args);
                 }
 
                 // Variable as function (like print with variable)
@@ -903,6 +956,8 @@ class KannadaRuntime {
                 this.variables = previousVars;
                 return e.value;
             }
+            // The outermost call wins, so ಪ್ರಯತ್ನಿಸು gets the variables of its own level.
+            if (e instanceof Error) e.callerVariables = previousVars;
             throw e;
         }
 

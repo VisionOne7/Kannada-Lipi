@@ -128,7 +128,7 @@
 }
 .lh-search input {
     width: 100%;
-    padding: 14px 48px 14px 46px;
+    padding: 11px 48px 11px 46px;
     border-radius: var(--radius-lg);
     border: 1px solid var(--border-glass-color);
     background: var(--bg-surface);
@@ -293,7 +293,7 @@
 /* Lesson rows */
 .lh-lessons {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
     gap: 10px;
 }
 .lh-lesson {
@@ -408,7 +408,7 @@
     gap: 6px;
     margin-top: auto;
 }
-.lh-example-actions .btn, .lh-sidebar .btn, .lesson-actions .btn, .lh-pager .btn,
+.lh-example-actions .btn, .lh-sidebar-foot .btn, .lh-sidebar .btn, .lesson-actions .btn, .lh-pager .btn,
 .learn-lesson-header .btn, .lesson-success .btn, .lh-empty .btn {
     display: inline-flex;
     align-items: center;
@@ -825,6 +825,27 @@
     to { opacity: 1; transform: none; }
 }
 
+/* All topics at once: topic name on the left, its lessons on the right */
+.lh-more { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; }
+.lh-foot-phone { display: none; }
+.learn-lesson-title small { font-size: 0.95rem; font-weight: 600; color: var(--text-secondary); }
+@media (min-width: 1100px) {
+    .lh-group-row { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--gap-lg); align-items: start; padding-top: var(--gap-lg); border-top: 1px solid var(--border-glass-color); }
+    .lh-group-row:first-child { padding-top: 0; border-top: 0; }
+    .lh-group-row .lh-group-title { flex-wrap: wrap; gap: 4px 8px; padding: 10px 0 0; border: 0; font-size: 1.05rem; line-height: 1.45; }
+    .lh-group-row .lh-group-title > span { flex-basis: 100%; }
+    .lh-group-row .lh-group-caret { display: none; }
+    .lh-group-row .lh-group-title:hover { color: var(--accent-text); }
+    .lh-group-row .lh-lessons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* A lesson: what to do on the left, where to do it on the right */
+.lesson-grid { display: grid; gap: var(--gap-lg); }
+.lesson-brief, .lesson-work { display: flex; flex-direction: column; gap: var(--gap-md); min-width: 0; }
+@media (min-width: 1200px) {
+    .lesson-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
     .lh-layout { grid-template-columns: 1fr; padding: var(--gap-lg) var(--gap-md); gap: var(--gap-lg); }
@@ -860,16 +881,20 @@
 }
 
 @media (max-width: 640px) {
-    .lh-sidebar-foot { width: 100%; }
+    .lh-sidebar > .lh-sidebar-foot, .in-lesson > .lh-sidebar { display: none; }
+    .lh-foot-phone { display: block; }
+    .lh-foot-phone .lh-sidebar-foot { padding-top: var(--gap-md); border-top: 1px solid var(--border-glass-color); }
+    .lesson-instructions, .lesson-objectives { padding: var(--gap-md); }
     .lh-sidebar-foot .btn { flex: 1; justify-content: center; }
     .lh-tab { flex-direction: column; gap: 2px; padding: 8px 4px; font-size: 0.85rem; }
     .lh-tab > svg { display: none; }
-    .lh-lessons, .lh-examples, .lh-fn-grid { grid-template-columns: 1fr; }
+    .lh-lessons, .lh-examples, .lh-fn-grid { grid-template-columns: minmax(0, 1fr); }
+    .lh-kbd { display: none; }
     .lh-topic-intro h2 { font-size: 1.25rem; }
     .learn-lesson-header { flex-direction: column; }
     .learn-lesson-title { font-size: 1.25rem; }
     .editor-with-numbers { height: 220px; }
-    .lesson-actions .btn { flex: 1; justify-content: center; }
+    .lesson-actions .btn { flex: 1; justify-content: center; padding-inline: 10px; white-space: nowrap; }
     .lh-pager .btn { max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 

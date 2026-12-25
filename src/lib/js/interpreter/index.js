@@ -6,9 +6,11 @@ import KannadaLexer from './lexer.js';
 import KannadaParser from './parser.js';
 import KannadaRuntime from './runtime.js';
 import { friendlyError } from './errors.js';
-import { turtleResult, TURTLE_COMMAND_NAMES } from './turtle.js';
+import { turtleResult } from './turtle.js';
+import { musicResult } from './music.js';
+import { PLAIN_BUILTIN_NAMES } from './extras.js';
 
-const TURTLE_NAMES = new Set(TURTLE_COMMAND_NAMES);
+const PLAIN_NAMES = new Set(PLAIN_BUILTIN_NAMES);
 
 /**
  * Find a call to a function that does not exist, before anything runs.
@@ -31,7 +33,7 @@ function findUnknownCall(ast) {
         }
     };
     walk(ast, null);
-    return calls.find((c) => !defined.has(c.name) && !TURTLE_NAMES.has(c.name) && c.name !== 'ಮುದ್ರಿಸು') || null;
+    return calls.find((c) => !defined.has(c.name) && !PLAIN_NAMES.has(c.name) && c.name !== 'ಮುದ್ರಿಸು') || null;
 }
 
 class KannadaLipi {
@@ -51,6 +53,7 @@ class KannadaLipi {
         this.runtime.variables = {};
         this.runtime.functions = {};
         this.runtime.turtle = null;
+        this.runtime.music = null;
         this.runtime.currentLine = null;
         try {
             // Tokenize
@@ -74,13 +77,14 @@ class KannadaLipi {
                 success: true,
                 output: output,
                 variables: { ...this.runtime.variables },
-                turtle: turtleResult(this.runtime.turtle)
+                turtle: turtleResult(this.runtime.turtle),
+                music: musicResult(this.runtime.music)
             };
         } catch (error) {
             const raw = error && error.message ? error.message : String(error);
             const names = [
                 ...Object.keys(this.lexer.keywords),
-                ...TURTLE_COMMAND_NAMES,
+                ...PLAIN_BUILTIN_NAMES,
                 ...Object.keys(this.runtime.variables || {}),
                 ...Object.keys(this.runtime.functions || {}),
             ];
@@ -96,7 +100,8 @@ class KannadaLipi {
                 line: friendly.line,
                 output: printed ? `${printed}\n${errText}` : errText,
                 variables: { ...(this.runtime.variables || {}) },
-                turtle: turtleResult(this.runtime.turtle)
+                turtle: turtleResult(this.runtime.turtle),
+                music: musicResult(this.runtime.music)
             };
         }
     }

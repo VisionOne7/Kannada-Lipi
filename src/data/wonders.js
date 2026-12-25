@@ -6,18 +6,11 @@
  * `places` section in karnataka.json. Each wonder is tagged for filtering.
  */
 
-export const WONDER_CATEGORIES = [
-    { id: 'all', label: 'ಎಲ್ಲಾ', iconKey: 'Sparkles' },
-    { id: 'record', label: 'ದಾಖಲೆಗಳು', iconKey: 'Trophy' },
-    { id: 'heritage', label: 'ಪಾರಂಪರಿಕ', iconKey: 'Landmark' },
-    { id: 'nature', label: 'ಪ್ರಕೃತಿ', iconKey: 'Mountain' }
-];
-
 export const WONDERS = [
     {
         id: 1,
         category: 'heritage',
-        emoji: '🏛️',
+        photo: 'w-hampi',
         title: "ಹಂಪಿ",
         titleEn: "Hampi",
         location: "ವಿಜಯನಗರ ಜಿಲ್ಲೆ",
@@ -28,7 +21,7 @@ export const WONDERS = [
     {
         id: 2,
         category: 'heritage',
-        emoji: '⛪',
+        photo: 'w-pattadakal',
         title: "ಪಟ್ಟದಕಲ್ಲು",
         titleEn: "Pattadakal",
         location: "ಬಾಗಲಕೋಟೆ ಜಿಲ್ಲೆ",
@@ -39,29 +32,29 @@ export const WONDERS = [
     {
         id: 3,
         category: 'heritage',
-        emoji: '🛕',
+        photo: 'w-belur',
         title: "ಬೇಲೂರು ಮತ್ತು ಹಳೇಬೀಡು",
         titleEn: "Belur & Halebidu",
         location: "ಹಾಸನ ಜಿಲ್ಲೆ",
-        wow: "ಹೊಯ್ಸಳ ಶಿಲ್ಪಕಲೆಯ ಅದ್ಭುತ",
+        wow: "ಯುನೆಸ್ಕೋ ವಿಶ್ವ ಪರಂಪರೆಯ ತಾಣ (೨೦೨೩)",
         desc: "ಹೊಯ್ಸಳರ ನಿಪುಣ ಕೆತ್ತನೆಗಳಿಂದ ಅಲಂಕೃತ ದೇವಾಲಯಗಳು — ಪ್ರತಿ ಕಲ್ಲೂ ಒಂದು ಕಥೆ ಹೇಳುತ್ತದೆ.",
         highlight: "ಚೆನ್ನಕೇಶವ ಮತ್ತು ಹೊಯ್ಸಳೇಶ್ವರ ದೇವಾಲಯ"
     },
     {
         id: 4,
         category: 'record',
-        emoji: '🕌',
+        photo: 'w-gol-gumbaz',
         title: "ಗೋಲ ಗುಂಬಜ್",
         titleEn: "Gol Gumbaz",
         location: "ವಿಜಯಪುರ",
-        wow: "ವಿಶ್ವದ ಎರಡನೇ ಅತಿದೊಡ್ಡ ಗುಮ್ಮಟ",
+        wow: "ವಿಶ್ವದ ಅತಿ ದೊಡ್ಡ ಗುಮ್ಮಟಗಳಲ್ಲೊಂದು",
         desc: "ಆಧಾರ ಸ್ತಂಭಗಳಿಲ್ಲದ ಬೃಹತ್ ಗುಮ್ಮಟ. ಇಲ್ಲಿನ 'ಪಿಸುಮಾತಿನ ಗ್ಯಾಲರಿ'ಯಲ್ಲಿ ಮೆಲುಮಾತೂ ಪ್ರತಿಧ್ವನಿಸುತ್ತದೆ.",
         highlight: "ವಿಸ್ಪರಿಂಗ್ ಗ್ಯಾಲರಿ"
     },
     {
         id: 5,
         category: 'record',
-        emoji: '🗿',
+        photo: 'w-gommateshwara',
         title: "ಗೊಮ್ಮಟೇಶ್ವರ ಬಾಹುಬಲಿ",
         titleEn: "Gomateshwara, Shravanabelagola",
         location: "ಹಾಸನ ಜಿಲ್ಲೆ",
@@ -72,18 +65,18 @@ export const WONDERS = [
     {
         id: 6,
         category: 'nature',
-        emoji: '💧',
+        photo: 'w-jog',
         title: "ಜೋಗ ಜಲಪಾತ",
         titleEn: "Jog Falls",
         location: "ಶಿವಮೊಗ್ಗ ಜಿಲ್ಲೆ",
         wow: "ಭಾರತದ ಅತಿ ಎತ್ತರದ ಜಲಪಾತಗಳಲ್ಲೊಂದು (೨೫೩ ಮೀ)",
-        desc: "ಶರಾವತಿ ನದಿ ನಾಲ್ಕು ಕವಲುಗಳಾಗಿ (ರಾಜಾ, ರಾಣಿ, ರೋರರ್, ರಾಕೆಟ್) ಧುಮುಕುವ ಮನೋಹರ ದೃಶ್ಯ.",
+        desc: "ಶರಾವತಿ ನದಿ ನಾಲ್ಕು ಕವಲುಗಳಾಗಿ (ರಾಜಾ, ರಾಣಿ, ರೋರರ್, ರಾಕೆಟ್) ಧುಮ್ಮಿಕ್ಕುವ ಮನೋಹರ ದೃಶ್ಯ.",
         highlight: "ಮಳೆಗಾಲದಲ್ಲಿ ಅದ್ಭುತ ನೋಟ"
     },
     {
         id: 7,
         category: 'nature',
-        emoji: '⛰️',
+        photo: 'd-kodagu',
         title: "ಪಶ್ಚಿಮ ಘಟ್ಟಗಳು",
         titleEn: "Western Ghats",
         location: "ಮಲೆನಾಡು ಪ್ರದೇಶ",
@@ -94,7 +87,7 @@ export const WONDERS = [
     {
         id: 8,
         category: 'nature',
-        emoji: '🏔️',
+        photo: 'w-kudremukh',
         title: "ಕುದುರೆಮುಖ",
         titleEn: "Kudremukh",
         location: "ಚಿಕ್ಕಮಗಳೂರು ಜಿಲ್ಲೆ",
@@ -105,7 +98,7 @@ export const WONDERS = [
     {
         id: 9,
         category: 'record',
-        emoji: '🌉',
+        photo: 'd-mysuru',
         title: "ಮೈಸೂರು ಅರಮನೆ",
         titleEn: "Mysore Palace",
         location: "ಮೈಸೂರು",
@@ -116,7 +109,7 @@ export const WONDERS = [
     {
         id: 10,
         category: 'nature',
-        emoji: '🏞️',
+        photo: 'd-uttara-kannada',
         title: "ಗೋಕರ್ಣ ಕಡಲತೀರ",
         titleEn: "Gokarna Beaches",
         location: "ಉತ್ತರ ಕನ್ನಡ ಜಿಲ್ಲೆ",

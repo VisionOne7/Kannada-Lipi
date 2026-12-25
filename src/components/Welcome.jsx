@@ -2,41 +2,25 @@ import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Hand, Keyboard, Play, Compass, ArrowRight, X } from 'lucide-react';
 import { useLang } from '../lib/i18n';
-import { readPref, writePref } from '../lib/prefs';
 import { UI_EVENTS, emit } from '../lib/ui';
 import './Welcome.css';
 
 const FIRST_PROGRAM = 'ಹೆಸರು = "ಕನ್ನಡಿಗ"\nಮುದ್ರಿಸು("ನಮಸ್ಕಾರ," ಹೆಸರು "!")\nಮುದ್ರಿಸು("ಇದು ನನ್ನ ಮೊದಲ ಪ್ರೋಗ್ರಾಂ")';
 
-// First visit only: four quick steps, then a ready-to-run first program.
-const Welcome = () => {
+// Opened from "How it works" on the home page: four quick steps, then a ready-to-run first program.
+const Welcome = ({ onClose: close }) => {
     const { t, lang, setLang } = useLang();
-    const [open, setOpen] = useState(false);
     const [step, setStep] = useState(0);
 
-    const close = () => { writePref('welcomed', '1'); setOpen(false); };
-
     useEffect(() => {
-        const shared = new URLSearchParams(window.location.search).has('code');
-        if (readPref('welcomed') !== '1' && !shared) {
-            const timer = setTimeout(() => setOpen(true), 900);
-            return () => clearTimeout(timer);
-        }
-        return undefined;
-    }, []);
-
-    useEffect(() => {
-        if (!open) return undefined;
         const onKey = (e) => {
-            if (e.key === 'Escape') { writePref('welcomed', '1'); setOpen(false); }
+            if (e.key === 'Escape') close();
         };
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
-    }, [open]);
+    }, [close]);
 
     const start = () => { close(); emit(UI_EVENTS.loadCode, { code: FIRST_PROGRAM, pulse: true }); };
-
-    if (!open) return null;
 
     const steps = [
         {

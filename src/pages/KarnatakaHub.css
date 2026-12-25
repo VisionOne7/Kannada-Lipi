@@ -1,102 +1,65 @@
-/* Karnataka hub: every Karnataka page as a card */
-.kh-body {
-    max-width: 1200px;
+/* Karnataka hub: search beside a photo, facts, every section, topics */
+.kh-hero { border-bottom: 1px solid var(--glass-border); background: linear-gradient(135deg, var(--glass-yellow), var(--glass-red)); }
+.kh-hero-in {
+    max-width: 1160px;
     margin: 0 auto;
-    padding: var(--gap-xl) var(--gap-lg);
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-xl);
+    padding: 36px var(--gap-lg) 68px;            /* the facts overlap the bottom edge */
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 48px;
+    align-items: center;
 }
+.kh-hero h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.35; color: var(--text-primary); }
+.kh-hero p { margin: 0 0 20px; line-height: 1.75; color: var(--text-secondary); }
+.kh-hero .kh-start { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.kh-start a { padding: 5px 13px; border: 1px solid var(--border-glass-color); border-radius: 999px; background: var(--ec-surface); color: var(--text-primary); font-size: 0.88rem; font-weight: 600; text-decoration: none; }
+.kh-start a:hover { border-color: var(--k-red); }
+.kh-photo img { aspect-ratio: 16 / 10; object-fit: cover; box-shadow: 0 14px 36px rgba(20, 20, 40, 0.14); }
+
+.kh-body { max-width: 1160px; margin: 0 auto; padding: 0 var(--gap-lg) 56px; display: flex; flex-direction: column; gap: 48px; }
+.kh-h2 { margin: 0 0 18px; font-size: 1.4rem; line-height: 1.4; color: var(--text-primary); }
 
 .kh-facts {
+    position: relative;
+    margin: -36px 0 0;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 1px;
-    margin: 0;
-    border-radius: var(--radius-lg);
     overflow: hidden;
-    border: 1px solid var(--glass-border);
-    background: var(--border-glass-color);
-    box-shadow: var(--glass-shadow);
-}
-.kh-fact {
-    padding: var(--gap-md);
-    background: var(--bg-surface);
-    text-align: center;
-}
-.kh-fact dt {
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--text-muted);
-}
-.kh-fact dd {
-    margin: 4px 0 0;
-    font-size: 1.05rem;
-    font-weight: 800;
-    color: var(--text-primary);
-}
-
-.kh-section {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-md);
-}
-.kh-h2 {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    margin: 0;
-    font-size: 1.5rem;
-    color: var(--text-primary);
-}
-.kh-h2 span {
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-}
-
-.kh-cta {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--gap-md);
-}
-.kh-cta-item {
-    display: flex;
-    align-items: center;
-    gap: var(--gap-md);
-    padding: var(--gap-lg);
+    border: 1px solid var(--border-glass-color);
     border-radius: var(--radius-lg);
-    border: 1px solid var(--glass-border);
-    background: var(--glass-bg);
-    box-shadow: var(--glass-shadow);
+    background: var(--border-glass-color);        /* shows through the gaps as dividers */
+    box-shadow: 0 8px 24px rgba(20, 20, 40, 0.06);
 }
-.kh-cta-item > div { flex: 1; min-width: 0; }
-.kh-cta-item h3 { margin: 0 0 4px; font-size: 1.1rem; }
-.kh-cta-item p { margin: 0; font-size: 0.9rem; line-height: 1.55; color: var(--text-secondary); }
-.kh-cta-item .btn { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
-.kh-cta-icon {
-    width: 46px;
-    height: 46px;
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 13px;
-    background: var(--glass-yellow);
-    color: var(--accent-text);
-}
+.kh-facts > div { padding: 14px 10px; background: var(--bg-surface); text-align: center; }
+.kh-facts dt { font-size: 0.84rem; color: var(--text-secondary); }
+.kh-facts dd { margin: 2px 0 0; font-size: 1.05rem; font-weight: 800; color: var(--text-primary); }
 
-@media (max-width: 900px) {
-    .kh-facts { grid-template-columns: repeat(3, 1fr); }
-    .kh-cta { grid-template-columns: 1fr; }
+.kh-topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0 28px; }
+.kh-topics a { display: flex; align-items: center; gap: 10px; min-height: 50px; border-bottom: 1px solid var(--border-glass-color); color: var(--text-primary); font-size: 0.97rem; font-weight: 600; text-decoration: none; }
+.kh-topics svg { flex-shrink: 0; color: var(--k-red); }
+[data-theme='dark'] .kh-topics svg { color: var(--k-yellow); }
+.kh-topics a:hover { color: var(--accent-text); border-color: var(--k-yellow); }
+.kh-page a:focus-visible { outline: 2px solid var(--k-red); outline-offset: 3px; border-radius: 6px; }
+
+.kh-pair { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--gap-lg); }
+.kh-code { padding: var(--gap-lg); border: 1px solid var(--border-glass-color); border-radius: var(--radius-lg); background: var(--ec-surface); }
+.kh-code > svg { color: var(--k-red); }
+.kh-code h2 { margin: 2px 0 4px; font-size: 1.08rem; color: var(--text-primary); }
+.kh-code p { margin: 0 0 8px; font-size: 0.93rem; line-height: 1.65; color: var(--text-secondary); }
+.kh-code a { display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; font-size: 0.93rem; font-weight: 700; color: var(--accent-text); text-decoration: none; }
+.kh-code a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 860px) {
+    .kh-hero-in { grid-template-columns: 1fr; gap: 24px; padding-top: 28px; }
+    .kh-pair { grid-template-columns: 1fr; gap: var(--gap-md); }
 }
 @media (max-width: 600px) {
-    .kh-body { padding: var(--gap-lg) var(--gap-md); }
-    .kh-facts { grid-template-columns: repeat(2, 1fr); }
-    .kh-fact:last-child { grid-column: span 2; }
-    .kh-h2 { font-size: 1.25rem; flex-wrap: wrap; }
-    .kh-cta-item { flex-wrap: wrap; }
-    .kh-cta-item .btn { width: 100%; justify-content: center; }
+    .kh-hero-in { padding: 20px var(--gap-md) 56px; }
+    .kh-hero p { margin-bottom: 14px; }
+    .kh-body { padding: 0 var(--gap-md) 32px; gap: 36px; }
+    .kh-facts { grid-template-columns: 1fr 1fr; }
+    .kh-facts > :last-child { grid-column: span 2; }
+    .kh-topics { grid-template-columns: 1fr 1fr; gap: 0 16px; }
+    .kh-topics a { font-size: 0.9rem; }
 }

@@ -11,7 +11,6 @@ export const PREFS = {
     textSize: { key: 'kl_text_size', fallback: '100' },        // 100 | 112 | 125 (%)
     editorFont: { key: 'kl_editor_font', fallback: 'auto' },   // 'auto' or px
     editorTheme: { key: 'kl_editor_theme', fallback: 'auto' }, // auto | dark
-    welcomed: { key: 'kl_welcomed', fallback: '' },            // '1' after the welcome
 };
 
 export function readPref(name) {

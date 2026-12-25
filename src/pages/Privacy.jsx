@@ -31,7 +31,6 @@ export const LOCAL_KEYS = [
     { key: 'kl_editor_font', kn: 'ಎಡಿಟರ್ ಅಕ್ಷರದ ಗಾತ್ರ', en: 'Editor font size' },
     { key: 'kl_editor_theme', kn: 'ಎಡಿಟರ್ ಬಣ್ಣ', en: 'Editor colour scheme' },
     { key: 'kl_editor_split', kn: 'ಎಡಿಟರ್ ಮತ್ತು ಔಟ್‌ಪುಟ್ ಅಗಲ', en: 'Editor / output width' },
-    { key: 'kl_welcomed', kn: 'ಸ್ವಾಗತ ಸಂದೇಶ ನೋಡಿದ ಗುರುತು', en: 'Welcome message already seen' },
 ];
 const SESSION_KEYS = ['kl_counted_session'];
 // Left over from the old visitor counter; still cleared by "delete my data".
