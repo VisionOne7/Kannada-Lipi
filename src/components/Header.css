@@ -132,21 +132,8 @@
 .nav-desktop {
     display: flex;
     align-items: center;
-    gap: var(--gap-sm);
+    gap: 4px;
     min-width: 0;
-}
-
-.nav-group {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-}
-
-.nav-divider {
-    width: 1px;
-    height: 22px;
-    background: var(--border-glass-color);
-    margin: 0 var(--gap-xs);
 }
 
 /* Desktop dropdowns */
@@ -170,7 +157,7 @@
 }
 
 .nav-dropdown:hover .nav-dropdown-caret,
-.nav-dropdown:focus-within .nav-dropdown-caret {
+.nav-dropdown:has(:focus-visible) .nav-dropdown-caret {
     transform: rotate(180deg);
 }
 
@@ -195,7 +182,8 @@
     z-index: 1001;
 }
 
-.nav-group-general .nav-dropdown-menu {
+/* The last dropdown opens towards the middle of the page */
+.nav-dropdown-karnataka .nav-dropdown-menu {
     left: auto;
     right: 0;
 }
@@ -211,20 +199,16 @@
 }
 
 .nav-dropdown:hover .nav-dropdown-menu,
-.nav-dropdown:focus-within .nav-dropdown-menu {
+.nav-dropdown:has(:focus-visible) .nav-dropdown-menu {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
 }
 
-.nav-dropdown-menu .nav-link {
-    width: 100%;
-    white-space: nowrap;
-}
-
-/* Mobile Navigation — portaled to body, always hidden on desktop */
-.nav-mobile {
-    display: none;
+/* After a pick or Escape: stay shut until the pointer or focus leaves */
+.nav-dropdown.shut .nav-dropdown-menu {
+    opacity: 0;
+    visibility: hidden;
 }
 
 .nav-link {
@@ -234,7 +218,7 @@
     text-decoration: none;
     color: var(--text-secondary);
     padding: 8px 12px;
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 0.9rem;
     font-weight: 600;
     white-space: nowrap;
@@ -269,140 +253,106 @@
     pointer-events: auto;
 }
 
-/* Tablet */
-@media (max-width: 1280px) {
-    .header {
-        padding: 10px var(--gap-lg);
-    }
-
-    .nav-desktop .nav-link {
-        padding: 7px 9px;
-        font-size: 0.82rem;
-    }
+/* Small laptops and tablets on their side */
+@media (max-width: 1200px) {
+    .header { padding: 10px var(--gap-lg); }
+    .nav-desktop { gap: 0; }
+    .nav-link { padding: 8px 9px; font-size: 0.86rem; }
 }
 
+/* Slide-in menu: every page as small tiles, in groups */
+.nav-mobile {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(380px, 90vw);
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 0 var(--gap-md) calc(24px + env(safe-area-inset-bottom));
+    background: var(--bg-surface);
+    box-shadow: -8px 0 30px rgba(10, 10, 20, 0.2);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    z-index: 9999;
+    transform: translateX(105%);
+    visibility: hidden;                 /* keeps closed links out of the Tab order */
+    transition: transform 0.28s ease, visibility 0s 0.28s;
+}
+.nav-mobile.nav-open {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.28s ease;
+}
+.mm-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 calc(-1 * var(--gap-md));
+    padding: 14px var(--gap-md) 10px;
+    background: var(--bg-surface);
+    border-top: 4px solid;
+    border-image: linear-gradient(90deg, var(--k-yellow) 0 50%, var(--k-red) 50% 100%) 1;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+.mm-head img { flex-shrink: 0; width: 34px; height: 34px; object-fit: cover; border-radius: 8px; background: #fff; }
+.mm-group h2 {
+    margin: 0 0 8px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--accent-text);
+}
+.mm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mm-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 48px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    border: 1px solid var(--border-glass-color);
+    color: var(--text-primary);
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s;
+}
+.mm-link span { min-width: 0; overflow-wrap: anywhere; }
+.mm-link svg { flex-shrink: 0; color: var(--k-red); }
+.mm-link:hover { background: var(--glass-yellow); border-color: var(--k-yellow); }
+.mm-link:focus-visible { outline: 2px solid var(--k-red); outline-offset: 2px; }
+.mm-link.active { background: var(--k-red); border-color: var(--k-red); color: #fff; }
+.mm-link.active svg { color: #fff; }
+.nav-mobile .gh-star { justify-content: center; }
+
 /* Switch to the slide-in menu */
-@media (max-width: 1100px) {
-    .nav-desktop {
-        display: none;
-    }
-
-    .hamburger-btn {
-        display: inline-flex;
-    }
-
-    .nav-mobile {
-        display: flex;
-        position: fixed;
-        top: 0;
-        right: -320px;
-        width: 290px;
-        height: 100vh;
-        height: 100dvh;
-        flex-direction: column;
-        align-items: stretch;
-        padding: 76px var(--gap-md) var(--gap-xl);
-        background: var(--bg-surface);
-        border-left: 1px solid var(--border-glass-color);
-        gap: var(--gap-sm);
-        transition: right 0.3s ease;
-        box-shadow: -8px 0 30px rgba(10, 10, 20, 0.2);
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
-        z-index: 9999;
-    }
-
-    /* Flag stripe at the top of the panel */
-    .nav-mobile::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 4px;
-        background: linear-gradient(90deg, var(--k-yellow) 0 50%, var(--k-red) 50% 100%);
-    }
-
-    .nav-mobile.nav-open {
-        right: 0;
-    }
-
-    .mobile-nav-section {
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-        margin-bottom: var(--gap-md);
-    }
-
-    .mobile-nav-heading {
-        color: var(--text-muted);
-        font-size: 0.75rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        padding: 0 12px 6px;
-        margin-bottom: 4px;
-        border-bottom: 1px solid var(--border-glass-color);
-    }
-
-    .nav-mobile .nav-link {
-        width: 100%;
-        padding: 12px 14px;
-        font-size: 1rem;
-        border-radius: 10px;
-        white-space: normal;
-    }
-
-    .nav-mobile .gh-star {
-        margin: 0 0 var(--gap-md);
-        justify-content: center;
-    }
+@media (max-width: 960px) {
+    .nav-desktop { display: none; }
+    .hamburger-btn { display: inline-flex; }
 }
 
 @media (max-width: 768px) {
-    .header {
-        padding: 8px var(--gap-md);
-    }
-
-    .nav-mobile {
-        width: 270px;
-        right: -290px;
-    }
+    .header { padding: 8px var(--gap-md); }
 }
 
 @media (max-width: 480px) {
-    .header {
-        padding: 8px var(--gap-sm);
-    }
-
-    .logo-img {
-        width: 36px;
-        height: 36px;
-    }
-
-    .logo-text {
-        font-size: 1.15rem;
-    }
-
-    .header-icon-btn,
-    .theme-btn,
-    .hamburger-btn {
-        width: 36px;
-        height: 36px;
-    }
-
-    .nav-mobile {
-        width: 250px;
-        right: -270px;
-        padding: 70px var(--gap-sm) var(--gap-lg);
-    }
+    .logo-img { width: 36px; height: 36px; }
+    .logo-text { font-size: 1.15rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .nav-mobile, .nav-overlay, .nav-dropdown-menu { transition: none; }
 }
 
-/* Karnataka mega menu: every section with a one-line description */
+/* Dropdown content: every page with a one-line description */
 .nav-dropdown-menu.nav-mega {
     width: min(620px, calc(100vw - 32px));
     padding: 10px;
@@ -496,14 +446,13 @@
     color: var(--text-muted);
     font: 700 0.7rem var(--font-main);
 }
-@media (max-width: 1440px) { .header-search-label, .header-search kbd { display: none; } .header-search { width: 40px; justify-content: center; padding: 0; } }
+@media (max-width: 1320px) { .header-search-label, .header-search kbd { display: none; } .header-search { width: 40px; justify-content: center; padding: 0; } }
 
 /* Text size picker in the menu */
 .mobile-text-size {
     display: flex;
     align-items: center;
     gap: 6px;
-    margin: 0 0 var(--gap-md);
     padding: 8px 10px;
     border-radius: 12px;
     background: var(--bg-surface-elevated);
@@ -532,9 +481,7 @@
 
 /* Close button inside the phone menu */
 .mobile-close {
-    position: absolute;
-    top: 14px;
-    right: 14px;
+    margin-left: auto;
     width: 40px;
     height: 40px;
     display: inline-flex;
@@ -546,3 +493,6 @@
     color: var(--text-primary);
     cursor: pointer;
 }
+
+/* Narrow desktop: keep the open menu inside the window */
+@media (max-width: 1200px) { .nav-dropdown-menu.nav-mega { width: 520px; } }

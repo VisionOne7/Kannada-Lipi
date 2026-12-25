@@ -1,7 +1,7 @@
 import React from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { House, BookOpen, Smile, Compass, Ellipsis } from 'lucide-react';
-import { KARNATAKA_PATHS } from '../data/karnatakaSections';
+import { groupOf } from '../data/siteNav';
 import { UI_EVENTS, emit } from '../lib/ui';
 import { useLang } from '../lib/i18n';
 import './BottomNav.css';
@@ -10,21 +10,22 @@ import './BottomNav.css';
 const BottomNav = () => {
     const { t } = useLang();
     const { pathname } = useLocation();
+    const group = groupOf(pathname);
     const tabs = [
         { to: '/', Icon: House, label: t('ಮುಖಪುಟ', 'Home'), active: pathname === '/' },
-        { to: '/learn', Icon: BookOpen, label: t('ಕಲಿಯಿರಿ', 'Learn'), active: pathname === '/learn' || pathname === '/progress' },
-        { to: '/kids', Icon: Smile, label: t('ಮಕ್ಕಳು', 'Kids'), active: pathname === '/kids' },
-        { to: '/karnataka', Icon: Compass, label: t('ಕರ್ನಾಟಕ', 'Karnataka'), active: KARNATAKA_PATHS.includes(pathname) },
+        { to: '/learn', Icon: BookOpen, label: t('ಕಲಿಯಿರಿ', 'Learn'), active: group === 'learn' },
+        { to: '/kids', Icon: Smile, label: t('ಮಕ್ಕಳು', 'Kids'), active: group === 'kids' },
+        { to: '/karnataka', Icon: Compass, label: t('ಕರ್ನಾಟಕ', 'Karnataka'), active: group === 'karnataka' },
     ];
     return (
         <nav className="bottom-nav" aria-label={t('ಮುಖ್ಯ ವಿಭಾಗಗಳು', 'Main sections')}>
             {tabs.map(({ to, Icon, label, active }) => (
-                <NavLink key={to} to={to} className={`bn-tab${active ? ' active' : ''}`} aria-current={active ? 'page' : undefined}>
+                <NavLink key={to} to={to} className={`bn-tab${active ? ' active' : ''}`} aria-current={pathname === to ? 'page' : undefined}>
                     <span className="bn-icon"><Icon size={22} aria-hidden="true" /></span>
                     <span className="bn-label">{label}</span>
                 </NavLink>
             ))}
-            <button type="button" className="bn-tab" onClick={() => emit(UI_EVENTS.openMenu)}>
+            <button type="button" className={`bn-tab${group === 'about' ? ' active' : ''}`} onClick={() => emit(UI_EVENTS.openMenu)}>
                 <span className="bn-icon"><Ellipsis size={22} aria-hidden="true" /></span>
                 <span className="bn-label">{t('ಇನ್ನಷ್ಟು', 'More')}</span>
             </button>

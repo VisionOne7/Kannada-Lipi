@@ -511,3 +511,12 @@ body.resizing-editor { cursor: col-resize; user-select: none; }
 .code-editor-section.focus-mode .output-screen { height: calc(100dvh - 150px); }
 body.editor-focus-open { overflow: hidden; }
 body.editor-focus-open .bottom-nav { display: none; }
+
+/* Phones: the view tools get a row of their own, so they never cover the code,
+   and "My programs" joins the icon row. */
+@media (max-width: 768px) {
+    .ed-tools { position: static; justify-content: flex-end; border-width: 0 0 1px; border-radius: 0; box-shadow: none; opacity: 1; }
+    .btn-group .programs-btn { flex: 0 0 44px; padding: 9px 0; }
+    .programs-btn span { display: none; }
+    .btn-group-icons { flex: 1 1 0; flex-wrap: nowrap; min-width: 0; }
+}

@@ -1,0 +1,245 @@
+/* Shared by the Karnataka encyclopedia pages: hub, culture, districts, timeline, economy */
+:root { --ec-surface: #fff; }
+[data-theme='dark'] { --ec-surface: var(--bg-surface-elevated); }
+
+.ec-body {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: var(--gap-lg) var(--gap-lg) var(--gap-xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-xl);
+}
+/* An empty live region takes no space of its own */
+.ec-body > [aria-live]:empty { margin-bottom: calc(-1 * var(--gap-xl)); }
+.ec-body p { line-height: 1.7; }
+.ec-h2 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 var(--gap-md);
+    font-size: 1.25rem;
+    color: var(--text-primary);
+    scroll-margin-top: 90px;
+}
+.ec-h2 svg { color: var(--k-red); flex-shrink: 0; }
+[data-theme='dark'] .ec-h2 svg { color: var(--k-yellow); }
+.ec-sub { display: flex; align-items: center; gap: 6px; margin: -6px 0 var(--gap-md); color: var(--text-secondary); }
+.ec-source { margin: 8px 0 0; font-size: 0.8rem; color: var(--text-muted); }
+.ec-more { align-self: center; display: inline-flex; align-items: center; gap: 6px; }
+
+.ec-panel, .ec-biz, .ec-card {
+    border: 1px solid var(--border-glass-color);
+    border-radius: var(--radius-lg);
+    background: var(--ec-surface);
+}
+.ec-panel { padding: var(--gap-lg); }
+.ec-columns { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-md); }
+.ec-list { margin: 0 0 var(--gap-lg); padding-left: 20px; line-height: 1.85; color: var(--text-secondary); }
+.ec-list li::marker { color: var(--k-red); }
+.ec-panel > :last-child { margin-bottom: 0; }
+
+.ec-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.ec-chips > span {
+    padding: 3px 11px;
+    border-radius: 999px;
+    background: var(--glass-yellow);
+    color: var(--text-primary);
+    font-size: 0.84rem;
+}
+.ec-note {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    padding: 10px 14px;
+    border-left: 3px solid var(--k-yellow);
+    border-radius: var(--radius-sm);
+    background: var(--glass-yellow);
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+.ec-note svg { flex-shrink: 0; margin-top: 4px; }
+
+/* District hero */
+.ec-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: center; }
+.ec-hero > div { display: flex; flex-direction: column; align-items: flex-start; gap: var(--gap-md); }
+.ec-hero p { margin: 0; }
+.ec-hero .ph-figure img { aspect-ratio: 16 / 10; object-fit: cover; }
+.ec-lead { font-size: 1.25rem; font-weight: 700; color: var(--text-primary); }
+.ec-hq { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ec-hero .btn { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Figures: one joined strip */
+.ec-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--border-glass-color);
+    border-radius: var(--radius-lg);
+    background: var(--border-glass-color);        /* shows through the gaps as dividers */
+}
+.ec-stats > div { padding: 14px 18px; background: var(--bg-surface); }
+.ec-stats dt { display: flex; align-items: center; gap: 6px; font-size: 0.84rem; color: var(--text-secondary); }
+.ec-stats dd { margin: 2px 0 0; font-size: 1.3rem; font-weight: 800; color: var(--text-primary); }
+.ec-stats dd.ec-rank { font-size: 0.82rem; font-weight: 500; color: var(--text-secondary); }
+
+/* Businesses */
+.ec-biz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: var(--gap-md); }
+.ec-biz { display: flex; gap: 12px; padding: var(--gap-md); }
+.ec-biz h3 { margin: 0; font-size: 1.02rem; line-height: 1.4; }
+.ec-biz p { margin: 4px 0 8px; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary); }
+.ec-biz-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: var(--glass-red);
+    color: var(--k-red);
+}
+.ec-biz-person { background: var(--k-red); color: #fff; }
+.ec-biz-craft { background: var(--glass-yellow); color: var(--accent-text); }
+.ec-biz-links { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.8rem; }
+.ec-biz-links a { display: inline-flex; align-items: center; gap: 4px; color: var(--text-secondary); text-decoration: underline; text-underline-offset: 3px; }
+.ec-biz-links a:hover { color: var(--text-primary); }
+
+/* Photo tiles */
+.ec-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--gap-md); }
+.ec-tile {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border-glass-color);
+    border-radius: var(--radius-lg);
+    background: var(--ec-surface);
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: transform var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
+}
+.ec-tile:hover { transform: translateY(-3px); border-color: var(--k-yellow); }
+.ec-tile:focus-visible, .ec-biz-links a:focus-visible, .ec-pager a:focus-visible { outline: 3px solid var(--k-red); outline-offset: 2px; }
+.ec-tile img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.ec-tile > span { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px 14px; }
+.ec-tile small { font-size: 0.82rem; line-height: 1.5; color: var(--text-secondary); }
+
+/* Text cards */
+.ec-card { padding: var(--gap-md) var(--gap-lg); }
+.ec-card h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1.06rem; line-height: 1.4; }
+.ec-card h3 .data-icon { color: var(--k-red); flex-shrink: 0; }
+[data-theme='dark'] .ec-card h3 .data-icon { color: var(--k-yellow); }
+.ec-card .ec-en { font-size: 0.78rem; color: var(--text-muted); }
+.ec-card p { margin: 6px 0 0; font-size: 0.93rem; line-height: 1.65; color: var(--text-secondary); }
+.ec-card dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 8px 0 0; font-size: 0.86rem; }
+.ec-card dt { color: var(--text-muted); }
+.ec-card dd { margin: 0; color: var(--text-primary); }
+.ec-text-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: var(--gap-md); }
+
+/* Label and value pairs in two columns */
+.ec-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; margin: 0; }
+.ec-facts > div { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--border-glass-color); font-size: 0.94rem; line-height: 1.55; }
+.ec-facts dt { color: var(--text-secondary); }
+.ec-facts dd { margin: 0; font-weight: 600; color: var(--text-primary); }
+
+.ec-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: var(--ec-surface); }
+.ec-table th, .ec-table td { padding: 10px 16px; text-align: left; border-bottom: 1px solid var(--border-glass-color); }
+.ec-table thead th { font-size: 0.82rem; color: var(--text-secondary); background: var(--glass-yellow); }
+.ec-table tbody th { font-weight: 600; color: var(--text-primary); }
+.ec-table td { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.ec-table tbody tr:last-child > * { border-bottom: 0; }
+
+/* Bars */
+.ec-bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ec-bars li { display: grid; grid-template-columns: minmax(110px, 190px) 1fr minmax(70px, auto); align-items: center; gap: 12px; font-size: 0.92rem; }
+.ec-bar-name { color: var(--text-primary); font-weight: 600; }
+.ec-bar-name a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-glass-color); }
+.ec-bar-track { height: 14px; background: var(--glass-red); border-radius: 0 4px 4px 0; }
+.ec-bar-track > span { display: block; height: 100%; min-width: 2px; background: var(--k-red); border-radius: 0 4px 4px 0; }
+[data-theme='dark'] .ec-bar-track { background: var(--glass-yellow); }
+[data-theme='dark'] .ec-bar-track > span { background: var(--k-yellow); }
+.ec-bar-value { text-align: right; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+
+/* Choices: tabs, filters */
+.ec-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.ec-tabs button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 7px 16px;
+    border: 1px solid var(--border-glass-color);
+    border-radius: 999px;
+    background: var(--ec-surface);
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.ec-tabs button:hover { border-color: var(--k-yellow); color: var(--text-primary); }
+.ec-tabs button[aria-pressed='true'] { background: var(--k-red); border-color: var(--k-red); color: #fff; }
+.ec-tabs button:focus-visible { outline: 3px solid var(--k-yellow); outline-offset: 2px; }
+
+.ec-pager { display: flex; justify-content: space-between; gap: 12px; padding-top: var(--gap-md); border-top: 1px solid var(--border-glass-color); }
+.ec-pager a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; color: var(--text-primary); font-weight: 600; text-decoration: none; }
+.ec-pager a:hover { text-decoration: underline; }
+
+/* This day */
+.ec-day {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-lg);
+    padding: var(--gap-md);
+    border: 1px solid var(--border-glass-color);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(120deg, var(--glass-yellow), var(--glass-red)), var(--ec-surface);
+}
+.ec-day-photo { width: 104px; height: 104px; flex-shrink: 0; object-fit: cover; border-radius: var(--radius-md); }
+.ec-day h2 { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 0.92rem; color: var(--text-secondary); }
+.ec-day .ec-day-text { margin: 4px 0 0; font-size: 1.15rem; font-weight: 700; color: var(--text-primary); }
+.ec-day .ec-day-date { margin: 2px 0 0; color: var(--text-secondary); }
+
+/* Search */
+.ec-search { width: 100%; max-width: 640px; }
+.ec-search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 8px 0 16px;
+    border: 2px solid var(--border-glass-color);
+    border-radius: 999px;
+    background: var(--ec-surface);
+    color: var(--text-muted);
+}
+.ec-search-box:focus-within { border-color: var(--k-red); }
+.ec-search-box input { flex: 1; min-width: 0; padding: 10px 0; border: 0; outline: 0; background: none; color: var(--text-primary); font: inherit; }
+.ec-search-box input::-webkit-search-cancel-button { display: none; }
+.ec-search-box button { display: inline-flex; padding: 8px; border: 0; background: none; color: inherit; cursor: pointer; }
+.ec-results { list-style: none; margin: 10px 0 0; padding: 6px; border: 1px solid var(--border-glass-color); border-radius: var(--radius-lg); background: var(--ec-surface); }
+.ec-results a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-radius: var(--radius-md); color: var(--text-primary); text-decoration: none; }
+.ec-results a:hover, .ec-results a:focus-visible { background: var(--glass-yellow); outline: none; }
+.ec-results small { margin-left: 8px; color: var(--text-muted); }
+.ec-results em { flex-shrink: 0; font-style: normal; font-size: 0.78rem; color: var(--text-secondary); }
+.ec-none { margin: 12px 0 0; text-align: center; color: var(--text-secondary); }
+
+@media (max-width: 800px) {
+    .ec-hero, .ec-columns { grid-template-columns: 1fr; }
+    .ec-hero { gap: var(--gap-lg); }
+    .ec-facts { grid-template-columns: 1fr; }
+    .ec-stats { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+    .ec-body { padding: var(--gap-md) var(--gap-md) var(--gap-xl); gap: var(--gap-lg); }
+    .ec-cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .ec-biz-grid, .ec-text-cards { grid-template-columns: 1fr; }
+    .ec-stats > div { padding: 12px 14px; }
+    .ec-stats dd { font-size: 1.12rem; }
+    .ec-bars li { grid-template-columns: 1fr auto; gap: 3px 12px; }
+    .ec-bar-track { grid-column: 1 / -1; grid-row: 2; }
+    .ec-table th, .ec-table td { padding: 9px 10px; }
+    .ec-day { align-items: flex-start; gap: var(--gap-md); }
+    .ec-day-photo { width: 84px; height: 84px; }
+}

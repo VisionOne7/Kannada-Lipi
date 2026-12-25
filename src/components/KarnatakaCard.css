@@ -116,10 +116,11 @@
 .kn-bar-inner {
     display: flex;
     align-items: center;
-    gap: 6px;
-    max-width: 1320px;
+    gap: 2px;
+    max-width: 1176px;
     margin: 0 auto;
     padding: 8px var(--gap-lg);
+    position: relative;
     overflow-x: auto;
     scrollbar-width: none;
 }
@@ -127,13 +128,13 @@
 .kn-chip {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     flex-shrink: 0;
-    padding: 6px 12px;
+    padding: 6px 8px;
     border-radius: 999px;
     border: 1px solid transparent;
     color: var(--text-secondary);
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
@@ -152,3 +153,22 @@
     .kn-bar-inner { padding: 8px var(--gap-md); }
 }
 @media print { .kn-bar { display: none; } }
+
+/* With a photo on top (home page) */
+.kc-photo { padding-top: 0; }
+.kc-photo > img { width: calc(100% + 2 * var(--gap-lg)); max-width: none; height: auto; margin: 0 calc(-1 * var(--gap-lg)) 6px; aspect-ratio: 3 / 2; object-fit: cover; }
+.kc-photo .kc-icon { display: none; }
+
+/* Six photo cards: three across, pairs on phones */
+.kc-photos { grid-template-columns: repeat(3, 1fr); }
+.kc-photos .kc-photo > img { aspect-ratio: 16 / 9; }
+.kc-photos .kc-card { background: var(--bg-surface); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; padding-bottom: var(--gap-md); }
+@media (max-width: 860px) { .kc-photos { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) {
+    .kc-photos { gap: 10px; }
+    .kc-photos .kc-card { padding: 0 12px 10px; }
+    .kc-photos .kc-photo > img { width: calc(100% + 24px); margin: 0 -12px 2px; }
+    .kc-photos .kc-title { font-size: 1rem; }
+    .kc-photos .kc-desc { font-size: 0.82rem; line-height: 1.5; }
+    .kc-photos .kc-foot { display: none; }
+}

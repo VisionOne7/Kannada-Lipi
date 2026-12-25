@@ -1,0 +1,21 @@
+.wn-tabs { margin-bottom: var(--gap-md); }
+/* Two wide cards to a row, so ten wonders fill the grid evenly */
+.wn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-lg); }
+.wn-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border-glass-color);
+    border-radius: var(--radius-lg);
+    background: var(--ec-surface);
+}
+.wn-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.wn-card > div { padding: var(--gap-md) var(--gap-lg) var(--gap-lg); }
+.wn-card h3 { margin: 0; font-size: 1.3rem; }
+.wn-card p { margin: 6px 0 0; line-height: 1.7; color: var(--text-secondary); }
+.wn-card .wn-wow { font-weight: 700; color: var(--text-primary); }
+.wn-wow svg { vertical-align: -2px; color: var(--accent-text); }
+.wn-card a, .wn-place { display: inline-flex; align-items: center; gap: 5px; margin-top: 10px; font-size: 0.9rem; color: var(--text-primary); text-underline-offset: 3px; }
+@media (max-width: 700px) {
+    .wn-grid { grid-template-columns: 1fr; gap: var(--gap-md); }
+}

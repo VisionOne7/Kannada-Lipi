@@ -7,6 +7,7 @@
  */
 import KannadaLexer from './interpreter/lexer.js';
 import { TURTLE_COMMAND_NAMES } from './interpreter/turtle.js';
+import { EXTRA_FUNCTION_NAMES, SOFT_KEYWORDS } from './interpreter/extras.js';
 
 const CONTROL = new Set(['IF', 'ELSE', 'WHILE', 'FOR', 'FROM', 'TO', 'FUNCTION', 'RETURN',
     'TRUE', 'FALSE', 'AND', 'OR', 'NOT', 'BREAK', 'CONTINUE']);
@@ -19,6 +20,8 @@ for (const [word, type] of Object.entries(lexer.keywords)) {
 for (const name of TURTLE_COMMAND_NAMES) {
     if (!KEYWORDS.has(name)) KEYWORDS.set(name, 'turtle');
 }
+EXTRA_FUNCTION_NAMES.forEach((name) => KEYWORDS.set(name, 'fn'));
+SOFT_KEYWORDS.forEach((name) => KEYWORDS.set(name, 'kw'));
 
 const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 

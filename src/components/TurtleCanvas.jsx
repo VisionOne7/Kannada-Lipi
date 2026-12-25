@@ -58,6 +58,12 @@ function drawCommand(ctx, c, s) {
         ctx.beginPath(); ctx.arc(x, y, c.r * s, 0, Math.PI * 2);
         if (c.fill) { ctx.fillStyle = c.fill; ctx.fill(); }
         ctx.strokeStyle = c.color; ctx.lineWidth = c.width * s; ctx.stroke();
+    } else if (c.type === 'poly') {
+        ctx.beginPath();
+        c.points.forEach(([px, py], i) => ctx[i ? 'lineTo' : 'moveTo'](...toCanvas(px, py, s)));
+        ctx.closePath();
+        if (c.fill) { ctx.fillStyle = c.fill; ctx.fill(); }
+        ctx.strokeStyle = c.color; ctx.lineWidth = c.width * s; ctx.lineJoin = 'round'; ctx.stroke();
     } else if (c.type === 'dot') {
         const [x, y] = toCanvas(c.x, c.y, s);
         ctx.fillStyle = c.color;

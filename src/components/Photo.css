@@ -1,0 +1,21 @@
+.ph-figure { margin: 0; }
+.ph-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+}
+.ph-figure figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 12px;
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+.ph-figure small, .ph-credits { font-size: 0.78rem; color: var(--text-muted); }
+.ph-figure a, .ph-credits a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.ph-credits summary { cursor: pointer; font-weight: 600; padding: 6px 0; width: fit-content; }
+.ph-credits ul { margin: 6px 0; padding-left: 18px; columns: 2 320px; line-height: 1.7; }
+.ph-credits p { margin: 0; }

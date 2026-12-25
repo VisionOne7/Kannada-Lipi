@@ -11,6 +11,8 @@ const UPDATED = '೨೩ ಅಕ್ಟೋಬರ್ ೨೦೨೬ (23 October 2026)'
 export const LOCAL_KEYS = [
     { key: 'kannadalipi_learning', kn: 'ಪಾಠಗಳ ಪ್ರಗತಿ', en: 'Lesson progress' },
     { key: 'kl_kids_levels', kn: 'ಮಕ್ಕಳ ಆಮೆ ಹಂತಗಳ ಪ್ರಗತಿ', en: 'Kids turtle level progress' },
+    { key: 'kl_play_steps', kn: 'ಆಡುತ್ತಾ ಕಲಿ ಮೆಟ್ಟಿಲುಗಳ ಪ್ರಗತಿ', en: 'Play and learn progress' },
+    { key: 'kl_play_sound', kn: 'ಆಟದ ಶಬ್ದ ಆನ್/ಆಫ್', en: 'Game sound on/off' },
     { key: 'kl_kids_draw', kn: 'ಚಿತ್ರ ಮೈದಾನದ ಕೋಡ್', en: 'Drawing playground code' },
     { key: 'kl_blocks_ws', kn: 'ಬ್ಲಾಕ್ ಕೋಡಿಂಗ್ ಕಾರ್ಯಕ್ಷೇತ್ರ', en: 'Block coding workspace' },
     { key: 'kl_challenge_streak', kn: 'ಇಂದಿನ ಸವಾಲು ಸರಣಿ', en: 'Daily challenge streak' },
@@ -29,7 +31,6 @@ export const LOCAL_KEYS = [
     { key: 'kl_editor_font', kn: 'ಎಡಿಟರ್ ಅಕ್ಷರದ ಗಾತ್ರ', en: 'Editor font size' },
     { key: 'kl_editor_theme', kn: 'ಎಡಿಟರ್ ಬಣ್ಣ', en: 'Editor colour scheme' },
     { key: 'kl_editor_split', kn: 'ಎಡಿಟರ್ ಮತ್ತು ಔಟ್‌ಪುಟ್ ಅಗಲ', en: 'Editor / output width' },
-    { key: 'kl_welcomed', kn: 'ಸ್ವಾಗತ ಸಂದೇಶ ನೋಡಿದ ಗುರುತು', en: 'Welcome message already seen' },
 ];
 const SESSION_KEYS = ['kl_counted_session'];
 // Left over from the old visitor counter; still cleared by "delete my data".

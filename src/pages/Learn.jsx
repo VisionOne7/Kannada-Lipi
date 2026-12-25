@@ -8,12 +8,13 @@ import {
     Type, List, RefreshCw, Clock, PenTool, Hand, Package, Hash, BarChart3, Zap,
     FileText, Triangle, Circle, Ruler, Link as LinkIcon, Microscope, Repeat, Plus,
     Trophy, Calendar, Scissors, Sprout, Brain, Landmark, Square, Star, Upload,
-    Scale, Smile, Flag, MapPin } from 'lucide-react';
+    Scale, Smile, Flag, MapPin, Music, ShieldCheck, Shapes } from 'lucide-react';
 import { kannadaLipi } from '../lib/js/interpreter/index.js';
 import { highlight } from '../lib/js/highlight.js';
 import OutputText from '../components/OutputText';
 import HighlightedTextarea from '../components/HighlightedTextarea';
 import TurtleCanvas from '../components/TurtleCanvas';
+import SwaraPlayer from '../components/SwaraPlayer';
 import PageHeader from '../components/PageHeader';
 import { useLang } from '../lib/i18n';
 import { LESSONS } from '../data/lessons.js';
@@ -28,7 +29,7 @@ const ICONS = {
     Rocket, Calculator, GitBranch, Type, List, RefreshCw, Clock, PenTool, Hand, Package,
     Hash, BarChart3, Zap, FileText, Triangle, Circle, Ruler, Link: LinkIcon, Microscope,
     Repeat, Plus, Search, Trophy, Calendar, Scissors, Sprout, Brain, Landmark, Square,
-    Star, Upload, ClipboardList, BookOpen, Code, Flag, MapPin,
+    Star, Upload, ClipboardList, BookOpen, Code, Flag, MapPin, Music, ShieldCheck, Shapes,
 };
 const Ico = ({ name, size = 16, className = 'lh-ico' }) => {
     const Icon = ICONS[name];
@@ -57,6 +58,15 @@ const EXTRAS = {
     conditionals: { kind: 'cards', title: 'ಷರತ್ತುಬದ್ಧ ಹೇಳಿಕೆಗಳು', en: 'Conditionals', icon: GitBranch, rows: CONTROL_FLOW.conditionals },
     loops: { kind: 'cards', title: 'ಲೂಪ್‌ಗಳು', en: 'Loops', icon: Repeat, rows: CONTROL_FLOW.loops },
 };
+
+// Lesson titles are written "ಕನ್ನಡ - English"
+const lessonTitle = (l) => { const [a, b = ''] = l.title.split(' - '); return { kn: a, en: b }; };
+
+// With every topic on the page, show a taste of each one
+const PREVIEW = { examples: 2, reference: 6 };
+const hasMore = (g, tab) => (tab === 'examples' && g.examples.length > PREVIEW.examples)
+    || (tab === 'reference' && g.categories.length > 0
+        && (g.categories.length > 1 || g.extras.length > 0 || g.categories[0].functions.length > PREVIEW.reference));
 
 // ---- search ----
 const norm = (s) => String(s || '').toLowerCase();
@@ -150,6 +160,7 @@ const ExampleCard = ({ example }) => {
                     {result.turtle && result.turtle.commands && result.turtle.commands.length > 0 && (
                         <TurtleCanvas turtle={result.turtle} compact />
                     )}
+                    {result.music && <SwaraPlayer music={result.music} />}
                     {(result.output || !result.success) && (
                         <div className="output-text"><OutputText text={result.output || result.error} /></div>
                     )}
@@ -224,6 +235,7 @@ const LessonView = ({ lesson, completed, onComplete, onOpen, onBack, onShowTopic
     const [showHint, setShowHint] = useState(false);
     const [status, setStatus] = useState(null); // null | 'pass' | 'fail'
     const [turtle, setTurtle] = useState(null);
+    const [music, setMusic] = useState(null);
     const numbersRef = useRef(null);
 
     const topic = TOPIC_BY_ID[TOPIC_OF_LESSON[lesson.id]];
@@ -248,6 +260,7 @@ const LessonView = ({ lesson, completed, onComplete, onOpen, onBack, onShowTopic
         const result = kannadaLipi.execute(code);
         setOutput(result.output || (result.success ? 'ಯಶಸ್ವಿ!' : result.error));
         setTurtle(result.turtle && result.turtle.commands && result.turtle.commands.length ? result.turtle : null);
+        setMusic(result.music);
         return result;
     };
 
@@ -279,12 +292,14 @@ const LessonView = ({ lesson, completed, onComplete, onOpen, onBack, onShowTopic
                     {topic && <button className="lh-crumb" onClick={() => onShowTopic(topic.id)}>{t(topic.title, topic.titleEn)}</button>}
                     <h2 className="learn-lesson-title">
                         <span className="lh-lesson-no">{kn(lesson.id)}</span>
-                        {lesson.title}
+                        <span lang="kn">{lessonTitle(lesson).kn}</span> <small>{lessonTitle(lesson).en}</small>
                         {completed && <span className="lh-done-badge"><Check size={13} strokeWidth={3} /> {t('ಮುಗಿದಿದೆ', 'Done')}</span>}
                     </h2>
                 </div>
             </div>
 
+            <div className="lesson-grid">
+            <div className="lesson-brief">
             <div className="lesson-instructions">
                 <h4><ClipboardList size={16} /> {t('ಸೂಚನೆಗಳು', 'Instructions')}</h4>
                 <p>{lesson.instructions}</p>
@@ -295,6 +310,9 @@ const LessonView = ({ lesson, completed, onComplete, onOpen, onBack, onShowTopic
                 <ul>{lesson.objectives.map((obj, i) => <li key={i}>{obj}</li>)}</ul>
             </div>
 
+            </div>
+
+            <div className="lesson-work">
             <div className="lesson-editor-container">
                 <div className="lesson-editor-header">
                     <span>{t('ಕೋಡ್ ಎಡಿಟರ್', 'Code editor')}</span>
@@ -313,12 +331,6 @@ const LessonView = ({ lesson, completed, onComplete, onOpen, onBack, onShowTopic
                         aria-label="ಪಾಠದ ಕೋಡ್ ಎಡಿಟರ್"
                     />
                 </div>
-            </div>
-
-            <div className="lesson-output">
-                <span className="lesson-output-label"><Terminal size={14} /> {t('ಔಟ್‌ಪುಟ್', 'Output')}</span>
-                {turtle && <div className="lesson-turtle"><TurtleCanvas turtle={turtle} compact /></div>}
-                <div className="output-text"><OutputText text={output} /></div>
             </div>
 
             {showHint && (
@@ -343,6 +355,15 @@ const LessonView = ({ lesson, completed, onComplete, onOpen, onBack, onShowTopic
                     </button>
                 </div>
             )}
+
+            <div className="lesson-output">
+                <span className="lesson-output-label"><Terminal size={14} /> {t('ಔಟ್‌ಪುಟ್', 'Output')}</span>
+                {music && <div className="lesson-turtle"><SwaraPlayer music={music} /></div>}
+                {turtle && <div className="lesson-turtle"><TurtleCanvas turtle={turtle} compact /></div>}
+                <div className="output-text"><OutputText text={output} /></div>
+            </div>
+            </div>
+            </div>
 
             {usedFunctions.length > 0 && (
                 <section className="lh-related">
@@ -372,7 +393,7 @@ const LessonView = ({ lesson, completed, onComplete, onOpen, onBack, onShowTopic
 
 const Learn = () => {
     const [params, setParams] = useSearchParams();
-    const { t } = useLang();
+    const { t, lang } = useLang();
     const topicId = TOPIC_BY_ID[params.get('topic')] ? params.get('topic') : 'all';
     const tab = TABS.some((tb) => tb.id === params.get('tab')) ? params.get('tab') : 'lessons';
     const lessonId = Number(params.get('lesson'));
@@ -463,6 +484,7 @@ const Learn = () => {
     const groupHasTab = (g) => (tab === 'lessons' ? g.lessons.length : tab === 'examples' ? g.examples.length : g.refCount);
     const shownGroups = groups.filter(groupHasTab);
     const showGroupTitles = topicId === 'all';
+    const preview = topicId === 'all' && !q;
     const currentTopic = TOPIC_BY_ID[topicId];
 
     const topicDone = (tp) => tp.lessons.filter((id) => completed.includes(id)).length;
@@ -487,11 +509,20 @@ const Learn = () => {
         </>
     );
 
+    const foot = (
+        <div className="lh-sidebar-foot">
+            <NavLink to="/certificate" className={`btn btn-sm ${completed.length >= totalLessons ? 'btn-accent' : 'btn-secondary'}`}>
+                <Award size={14} /> {completed.length >= totalLessons ? t('ಪ್ರಮಾಣಪತ್ರ ಪಡೆಯಿರಿ', 'Get certificate') : t('ಪ್ರಮಾಣಪತ್ರ', 'Certificate')}
+            </NavLink>
+            <button className="btn btn-secondary btn-sm" onClick={resetProgress}><RotateCcw size={14} /> {t('ಪ್ರಗತಿ ರೀಸೆಟ್', 'Reset progress')}</button>
+        </div>
+    );
+
     return (
         <div className="learn-page animate-in">
-            <PageHeader icon={BookOpen} title={t('ಕಲಿಯಿರಿ', 'Learn')} subtitle={t('ಪಾಠಗಳು, ಉದಾಹರಣೆಗಳು ಮತ್ತು ಕಾರ್ಯಗಳ ಉಲ್ಲೇಖ — ಎಲ್ಲವೂ ಒಂದೇ ಕಡೆ', 'Lessons, examples and the function reference, all in one place')} />
+            <PageHeader icon={BookOpen} title={t('ಕಲಿಯಿರಿ', 'Learn')} subtitle={t('ಪಾಠ ಓದಿ, ಕೋಡ್ ಬರೆದು ನೋಡಿ, ಬೇಕಾದ ಕಾರ್ಯ ಹುಡುಕಿ', 'Read a lesson, try the code, look up any function')} wide={1272} />
 
-            <div className="lh-layout">
+            <div className={`lh-layout ${activeLesson ? 'in-lesson' : ''}`}>
                 <aside className="lh-sidebar" aria-label="ವಿಷಯಗಳು">
                     <div className="lh-progress">
                         <div className="lh-progress-row">
@@ -506,12 +537,7 @@ const Learn = () => {
                         )}
                     </div>
                     <nav className="lh-topics">{topicNav}</nav>
-                    <div className="lh-sidebar-foot">
-                        <NavLink to="/certificate" className={`btn btn-sm ${completed.length >= totalLessons ? 'btn-accent' : 'btn-secondary'}`}>
-                            <Award size={14} /> {completed.length >= totalLessons ? t('ಪ್ರಮಾಣಪತ್ರ ಪಡೆಯಿರಿ', 'Get certificate') : t('ಪ್ರಮಾಣಪತ್ರ', 'Certificate')}
-                        </NavLink>
-                        <button className="btn btn-secondary btn-sm" onClick={resetProgress}><RotateCcw size={14} /> {t('ಪ್ರಗತಿ ರೀಸೆಟ್', 'Reset progress')}</button>
-                    </div>
+                    {foot}
                 </aside>
 
                 <div className="lh-main">
@@ -550,7 +576,7 @@ const Learn = () => {
                                 <div className="lh-topic-intro">
                                     <span className="lh-topic-intro-icon"><Ico name={currentTopic.iconKey} size={22} className="" /></span>
                                     <div>
-                                        <h2>{t(currentTopic.title, currentTopic.titleEn)} <span>{t(currentTopic.titleEn, '')}</span></h2>
+                                        <h2>{t(currentTopic.title, currentTopic.titleEn)} {lang === 'kn' && <span>{currentTopic.titleEn}</span>}</h2>
                                         <p>{currentTopic.summary}</p>
                                     </div>
                                 </div>
@@ -595,11 +621,11 @@ const Learn = () => {
                                 )}
 
                                 {shownGroups.map((g) => (
-                                    <section key={g.topic.id} className="lh-group">
+                                    <section key={g.topic.id} className={`lh-group ${showGroupTitles && tab === 'lessons' ? 'lh-group-row' : ''}`}>
                                         {showGroupTitles && (
                                             <button className="lh-group-title" onClick={() => showTopic(g.topic.id)}>
                                                 <Ico name={g.topic.iconKey} size={18} /> {t(g.topic.title, g.topic.titleEn)}
-                                                <span>{t(g.topic.titleEn, '')}</span>
+                                                {lang === 'kn' && <span>{g.topic.titleEn}</span>}
                                                 <ChevronRight size={16} className="lh-group-caret" aria-hidden="true" />
                                             </button>
                                         )}
@@ -612,7 +638,7 @@ const Learn = () => {
                                                         <button key={l.id} className={`lh-lesson ${done ? 'done' : ''}`} onClick={() => openLesson(l.id)}>
                                                             <span className="lh-lesson-num">{done ? <Check size={16} strokeWidth={3} /> : kn(l.id)}</span>
                                                             <span className="lh-lesson-body">
-                                                                <span className="lh-lesson-title"><Ico name={l.iconKey} size={15} /> {l.title}</span>
+                                                                <span className="lh-lesson-title">{t(lessonTitle(l).kn, lessonTitle(l).en)}</span>
                                                                 <span className="lh-lesson-desc">{l.objectives[0]}</span>
                                                             </span>
                                                             <ChevronRight size={18} className="lh-lesson-go" aria-hidden="true" />
@@ -624,22 +650,28 @@ const Learn = () => {
 
                                         {tab === 'examples' && (
                                             <div className="lh-examples">
-                                                {g.examples.map((e) => <ExampleCard key={e.id} example={e} />)}
+                                                {(preview ? g.examples.slice(0, PREVIEW.examples) : g.examples).map((e) => <ExampleCard key={e.id} example={e} />)}
                                             </div>
                                         )}
 
                                         {tab === 'reference' && (
                                             <>
-                                                {g.categories.map((c) => (
+                                                {(preview ? g.categories.slice(0, 1) : g.categories).map((c) => (
                                                     <div key={c.id} className="lh-ref-group">
                                                         <h4 className="lh-ref-title"><Ico name={c.iconKey} /> {c.name} <span>({c.nameEn})</span></h4>
                                                         <div className="lh-fn-grid">
-                                                            {c.functions.map((f) => <FunctionCard key={f.name} fn={f} />)}
+                                                            {(preview ? c.functions.slice(0, PREVIEW.reference) : c.functions).map((f) => <FunctionCard key={f.name} fn={f} />)}
                                                         </div>
                                                     </div>
                                                 ))}
-                                                {g.extras.map((id) => <ExtraBlock key={id} extra={EXTRAS[id]} q={q} />)}
+                                                {(preview && g.categories.length ? [] : g.extras).map((id) => <ExtraBlock key={id} extra={EXTRAS[id]} q={q} />)}
                                             </>
+                                        )}
+                                        {preview && hasMore(g, tab) && (
+                                            <button className="btn btn-secondary btn-sm lh-more" onClick={() => showTopic(g.topic.id, tab)}>
+                                                {t(`${g.topic.title}: ಎಲ್ಲಾ ನೋಡಿ`, `${g.topic.titleEn}: see all`)}
+                                                {tab === 'examples' && ` (${kn(g.examples.length)})`} <ArrowRight size={14} aria-hidden="true" />
+                                            </button>
                                         )}
                                     </section>
                                 ))}
@@ -654,6 +686,7 @@ const Learn = () => {
                         </>
                     )}
                 </div>
+                <div className="lh-foot-phone">{foot}</div>
             </div>
         </div>
     );

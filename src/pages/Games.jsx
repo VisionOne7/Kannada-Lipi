@@ -1,7 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Gamepad2, Brain, Keyboard, CheckCircle, XCircle, RotateCcw, Trophy } from 'lucide-react';
+import { Gamepad2, Brain, Keyboard, CheckCircle, XCircle, RotateCcw, Trophy, Shapes, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { kannadaLipi } from '../lib/js/interpreter/index.js';
 import { GUESS_OUTPUT, TYPING_DRILL } from '../data/games';
+import { highlight } from '../lib/js/highlight';
+import { toKn } from '../lib/digits';
 import './Games.css';
 
 // Shuffle a copy of an array (Fisher–Yates) so questions/options vary per game.
@@ -57,7 +60,7 @@ const GuessOutputGame = () => {
             <div className="game-result">
                 <Trophy size={48} className="game-result-icon" />
                 <h3>ಆಟ ಮುಗಿಯಿತು!</h3>
-                <p className="game-score">ನಿಮ್ಮ ಅಂಕ: <strong>{score} / {questions.length}</strong></p>
+                <p className="game-score">ನಿಮ್ಮ ಅಂಕ: <strong>{toKn(score)} / {toKn(questions.length)}</strong></p>
                 <button className="btn btn-primary" onClick={restart}>
                     <RotateCcw size={16} style={{ marginRight: 6, verticalAlign: 'middle' }} /> ಮತ್ತೆ ಆಡಿ
                 </button>
@@ -68,10 +71,10 @@ const GuessOutputGame = () => {
     return (
         <div className="game-body">
             <div className="game-progress">
-                ಪ್ರಶ್ನೆ {current + 1} / {questions.length} &nbsp;·&nbsp; ಅಂಕ: {score}
+                ಪ್ರಶ್ನೆ {toKn(current + 1)} / {toKn(questions.length)} &nbsp;·&nbsp; ಅಂಕ: {toKn(score)}
             </div>
             <p className="game-question-label">ಈ ಕೋಡ್ ಏನು ಮುದ್ರಿಸುತ್ತದೆ?</p>
-            <pre className="game-code"><code>{q.code}</code></pre>
+            <pre className="game-code hl-theme-auto" dangerouslySetInnerHTML={{ __html: highlight(q.code) }} />
             <div className="game-options">
                 {options.map((opt) => {
                     let cls = 'game-option';
@@ -145,7 +148,7 @@ const TypingGame = () => {
             <div className="game-result">
                 <Trophy size={48} className="game-result-icon" />
                 <h3>ಸಮಯ ಮುಗಿಯಿತು!</h3>
-                <p className="game-score">ನೀವು ಟೈಪ್ ಮಾಡಿದ ಪದಗಳು: <strong>{score}</strong></p>
+                <p className="game-score">ನೀವು ಟೈಪ್ ಮಾಡಿದ ಪದಗಳು: <strong>{toKn(score)}</strong></p>
                 <button className="btn btn-primary" onClick={start}>
                     <RotateCcw size={16} style={{ marginRight: 6, verticalAlign: 'middle' }} /> ಮತ್ತೆ ಆಡಿ
                 </button>
@@ -164,7 +167,7 @@ const TypingGame = () => {
 
     return (
         <div className="game-body">
-            <div className="game-progress">ಸಮಯ: {timeLeft}s &nbsp;·&nbsp; ಅಂಕ: {score}</div>
+            <div className="game-progress">ಸಮಯ: {toKn(timeLeft)} ಸೆ. &nbsp;·&nbsp; ಅಂಕ: {toKn(score)}</div>
             <div className="typing-target">{target}</div>
             <input
                 ref={inputRef}
@@ -218,6 +221,8 @@ const Games = () => {
                     {active === 'guess' && <GuessOutputGame />}
                     {active === 'typing' && <TypingGame />}
                 </div>
+
+                <Link to="/play" className="game-play-link"><Shapes size={20} aria-hidden="true" /> <span>ಚಿಕ್ಕ ಮಕ್ಕಳಿಗೆ: <b>ಆಡುತ್ತಾ ಕಲಿ</b></span> <ArrowRight size={16} aria-hidden="true" /></Link>
             </div>
         </div>
     );

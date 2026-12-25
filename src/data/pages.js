@@ -4,7 +4,7 @@
  */
 import {
     House, BookOpen, Smile, Flame, Gamepad2, Trophy, GraduationCap, Info, Shield, FileText, Award,
-    Compass, ClipboardCheck, ClipboardList,
+    Compass, ClipboardCheck, ClipboardList, Shapes,
 } from 'lucide-react';
 import { KARNATAKA_SECTIONS } from './karnatakaSections';
 
@@ -13,6 +13,7 @@ export const PAGES = [
     { path: '/learn', kn: 'ಕಲಿಯಿರಿ', en: 'Learn', icon: BookOpen },
     { path: '/progress', kn: 'ನನ್ನ ಕಲಿಕೆ', en: 'My learning', icon: Trophy },
     { path: '/kids', kn: 'ಮಕ್ಕಳ ಕೋಡ್ ಲೋಕ', en: 'Kids zone', icon: Smile },
+    { path: '/play', kn: 'ಆಡುತ್ತಾ ಕಲಿ', en: 'Play and learn', icon: Shapes },
     { path: '/challenge', kn: 'ಇಂದಿನ ಸವಾಲು', en: 'Daily challenge', icon: Flame },
     { path: '/games', kn: 'ಆಟಗಳು', en: 'Games', icon: Gamepad2 },
     { path: '/teachers', kn: 'ಶಿಕ್ಷಕರಿಗೆ', en: 'For teachers', icon: GraduationCap },

@@ -1,310 +1,185 @@
-import React, { useState, useMemo } from 'react';
-import { BarChart3, Users, GraduationCap, Grid3x3, MapPin, IndianRupee, ChevronDown, Building2, Sparkles, Map as MapIcon } from 'lucide-react';
-import {
-    BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip,
-    ResponsiveContainer
-} from 'recharts';
-import { kannadaLipi } from '../lib/js/interpreter/index.js';
+import React, { useMemo, useState } from 'react';
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { ArrowRight, BarChart3, GraduationCap, Grid3x3, IndianRupee, LayoutGrid, MapPin, Users } from 'lucide-react';
 import { DISTRICTS, STATE_TOTALS } from '../data/districtStats';
 import { DISTRICT_GDP } from '../data/districtGDP';
-import { DISTRICT_INFO } from '../data/districtInfo';
+import { DISTRICT_LIST, slugOf } from '../data/districts';
 import { DISTRICT_PATHS, MAP_VIEWBOX } from '../data/karnatakaMap';
+import { useLang } from '../lib/i18n';
+import { digits, num } from '../lib/digits';
+import PageHeader from '../components/PageHeader';
+import { Photo, PhotoCredits } from '../components/Photo';
+import BarList from '../components/BarList';
+import './Encyclopedia.css';
 import './DistrictStats.css';
-import DataIcon from '../components/DataIcon';
 
-// Convert a JS number to Kannada numerals via the interpreter helper, with
-// thousands grouping for readability.
-const kn = (num) => kannadaLipi.toKannada(Math.round(num).toLocaleString('en-IN'));
-
-// Interactive Karnataka map — hover/tap a district to see its facts.
-const MapSection = () => {
-    const lookup = useMemo(() => {
-        const m = {};
-        for (const d of DISTRICTS) m[d.nameEn] = { ...d, ...(DISTRICT_INFO[d.nameEn] || { emoji: '📍', hq: d.name, knownFor: '' }) };
-        return m;
-    }, []);
-    const [active, setActive] = useState(null);
-    const info = active ? lookup[active] : null;
-
-    return (
-        <div className="dmap-section">
-            <h2 className="dmap-heading"><MapPin size={20} style={{ marginRight: 6, verticalAlign: 'middle' }} /> ಸಂವಾದಾತ್ಮಕ ನಕ್ಷೆ</h2>
-            <p className="dmap-sub">ಜಿಲ್ಲೆಯ ಮೇಲೆ ಮೌಸ್ ಇರಿಸಿ / ಟ್ಯಾಪ್ ಮಾಡಿ</p>
-            <div className="dmap-layout">
-                <div className="dmap-wrap">
-                    <svg viewBox={MAP_VIEWBOX} className="dmap-svg" role="img" aria-label="Karnataka districts map">
-                        {DISTRICT_PATHS.map((dp) => (
-                            <path
-                                key={dp.name}
-                                d={dp.d}
-                                className={`dmap-district ${active === dp.name ? 'active' : ''}`}
-                                onMouseEnter={() => setActive(dp.name)}
-                                onClick={() => setActive(dp.name)}
-                                tabIndex={0}
-                                onFocus={() => setActive(dp.name)}
-                            />
-                        ))}
-                    </svg>
-                </div>
-                <aside className="dmap-info panel">
-                    {info ? (
-                        <div className="dmap-info-body" key={info.nameEn}>
-                            <div className="dmap-info-head">
-                                <span className="dmap-info-emoji"><DataIcon value={info.emoji} size={28} /></span>
-                                <div>
-                                    <h3 className="dmap-info-name">{info.name}</h3>
-                                    <span className="dmap-info-en">{info.nameEn}</span>
-                                </div>
-                            </div>
-                            <div className="dmap-rows">
-                                <div className="dmap-row"><Building2 size={14} /> <span><b>ಕೇಂದ್ರ:</b> {info.hq}</span></div>
-                                <div className="dmap-row"><Users size={14} /> <span><b>ಜನಸಂಖ್ಯೆ:</b> {kn(info.population)}</span></div>
-                                <div className="dmap-row"><GraduationCap size={14} /> <span><b>ಸಾಕ್ಷರತೆ:</b> {kn(info.literacy)}%</span></div>
-                                <div className="dmap-row"><Grid3x3 size={14} /> <span><b>ವಿಸ್ತೀರ್ಣ:</b> {kn(info.area)} ಚ.ಕಿ.ಮೀ</span></div>
-                            </div>
-                            {info.knownFor && <div className="dmap-known"><Sparkles size={14} style={{ verticalAlign: "-2px" }} /> {info.knownFor}</div>}
-                        </div>
-                    ) : (
-                        <div className="dmap-empty"><MapPin size={38} /><p>ಜಿಲ್ಲೆ ಆಯ್ಕೆ ಮಾಡಿ</p></div>
-                    )}
-                </aside>
-            </div>
-            <p className="dmap-credit">
-                <MapIcon size={14} style={{ verticalAlign: "-2px" }} /> ನಕ್ಷೆ ದತ್ತಾಂಶ: <a href="https://github.com/udit-001/india-maps-data" target="_blank" rel="noopener noreferrer">india-maps-data</a> (Census of India boundaries)
-            </p>
-        </div>
-    );
-};
-
-// GDDP comes in ₹ lakh; show as ₹ crore (÷100) which is far more readable.
-const knCrore = (lakh) => kn(Math.round(lakh / 100));
-
-// Expandable economy section: GDDP + per-capita per district, drilling into taluks.
-const EconomySection = () => {
-    const [open, setOpen] = useState(null); // district name currently expanded
-
-    return (
-        <div className="econ-table-section">
-            <h2 className="econ-table-heading">
-                <IndianRupee size={20} style={{ marginRight: 6, verticalAlign: 'middle' }} />
-                ಜಿಲ್ಲೆವಾರು ಆರ್ಥಿಕ ಉತ್ಪನ್ನ (GDDP) — ೨೦೧೯-೨೦
-            </h2>
-            <p className="econ-table-sub">ಜಿಲ್ಲೆ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ — ತಾಲ್ಲೂಕು ವಿವರ ತೆರೆಯುತ್ತದೆ</p>
-
-            <div className="gddp-list">
-                {DISTRICT_GDP.map((d, i) => {
-                    const isOpen = open === d.name;
-                    return (
-                        <div key={d.name} className={`gddp-item ${isOpen ? 'open' : ''}`}>
-                            <button className="gddp-row" onClick={() => setOpen(isOpen ? null : d.name)}>
-                                <span className="gddp-rank">{kn(i + 1)}</span>
-                                <span className="gddp-name">{d.name}</span>
-                                <span className="gddp-metrics">
-                                    <span className="gddp-val">₹{knCrore(d.gddp)} ಕೋಟಿ</span>
-                                </span>
-                                <ChevronDown size={18} className="gddp-caret" />
-                            </button>
-
-                            {isOpen && (
-                                <div className="taluk-panel">
-                                    <table className="taluk-table">
-                                        <thead>
-                                            <tr>
-                                                <th>ತಾಲ್ಲೂಕು</th>
-                                                <th>GDDP (₹ ಕೋಟಿ)</th>
-                                                <th>ತಲಾ ಆದಾಯ (₹)</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            {d.taluks.map((t) => (
-                                                <tr key={t.name}>
-                                                    <td>{t.name}</td>
-                                                    <td>{knCrore(t.gddp)}</td>
-                                                    <td>{kn(t.pci)}</td>
-                                                </tr>
-                                            ))}
-                                        </tbody>
-                                    </table>
-                                </div>
-                            )}
-                        </div>
-                    );
-                })}
-            </div>
-        </div>
-    );
-};
+// Census-era districts (Vijayanagara counted within Ballari) with output added
+const ROWS = DISTRICTS.map((d) => ({ ...d, gddp: DISTRICT_GDP.find((g) => g.name === d.name).gddp }));
+const byName = (nameEn) => DISTRICT_LIST.find((d) => d.nameEn === nameEn);
 
 const METRICS = [
-    { key: 'population', label: 'ಜನಸಂಖ್ಯೆ', short: 'ಜನಸಂಖ್ಯೆ', Icon: Users, color: 'var(--k-red)', fmt: (v) => kn(v) },
-    { key: 'literacy', label: 'ಸಾಕ್ಷರತೆ (%)', short: 'ಸಾಕ್ಷರತೆ', Icon: GraduationCap, color: 'var(--success)', fmt: (v) => kn(v) + '%' },
-    { key: 'density', label: 'ಜನಸಾಂದ್ರತೆ (ಪ್ರತಿ ಚ.ಕಿ.ಮೀ)', short: 'ಸಾಂದ್ರತೆ', Icon: Grid3x3, color: 'var(--hl-func)', fmt: (v) => kn(v) }
+    { key: 'population', kn: 'ಜನಸಂಖ್ಯೆ', en: 'Population', Icon: Users, show: (v, lang) => num(v, lang) },
+    { key: 'literacy', kn: 'ಸಾಕ್ಷರತೆ', en: 'Literacy', Icon: GraduationCap, max: 100, show: (v, lang) => `${digits(v, lang)}%` },
+    { key: 'density', kn: 'ಜನಸಾಂದ್ರತೆ', en: 'People per sq km', Icon: Grid3x3, show: (v, lang) => num(v, lang) },
+    { key: 'gddp', kn: 'ಆರ್ಥಿಕ ಉತ್ಪನ್ನ', en: 'Output', Icon: IndianRupee, show: (v, lang) => `₹${num(Math.round(v / 100), lang)} ${lang === 'en' ? 'crore' : 'ಕೋಟಿ'}` },
 ];
 
+const MetricPicker = ({ value, onChange }) => {
+    const { t } = useLang();
+    return (
+        <div className="ec-tabs" role="group" aria-label={t('ಏನನ್ನು ತೋರಿಸಬೇಕು', 'What to show')}>
+            {METRICS.map(({ key, kn, en, Icon }) => (
+                <button key={key} type="button" aria-pressed={value.key === key} onClick={() => onChange(METRICS.find((m) => m.key === key))}><Icon size={15} aria-hidden="true" /> {t(kn, en)}</button>
+            ))}
+        </div>
+    );
+};
+
+const MapTab = ({ metric, setMetric }) => {
+    const { t, lang } = useLang();
+    const [active, setActive] = useState('Bengaluru Urban');
+    const info = ROWS.find((d) => d.nameEn === active);
+    const page = byName(active);
+
+    // Five equal groups of six districts, lowest to highest
+    const groups = useMemo(() => {
+        const sorted = [...ROWS].sort((a, b) => a[metric.key] - b[metric.key]);
+        const of = {};
+        sorted.forEach((d, i) => { of[d.nameEn] = Math.floor(i / 6) + 1; });
+        return { of, low: sorted[0][metric.key], high: sorted[sorted.length - 1][metric.key] };
+    }, [metric]);
+
+    return (
+        <>
+            <MetricPicker value={metric} onChange={setMetric} />
+            <div className="dm-layout">
+                <div className="dm-map">
+                    <svg viewBox={MAP_VIEWBOX} role="group" aria-label={t('ಕರ್ನಾಟಕದ ಜಿಲ್ಲೆಗಳ ನಕ್ಷೆ', 'Map of Karnataka districts')}>
+                        {/* The selected district is drawn last so its outline stays on top */}
+                        {[...DISTRICT_PATHS].sort((a, b) => (a.name === active) - (b.name === active)).map((dp) => {
+                            const d = ROWS.find((x) => x.nameEn === dp.name);
+                            return (
+                                <path
+                                    key={dp.name}
+                                    d={dp.d}
+                                    role="button"
+                                    tabIndex={0}
+                                    aria-pressed={active === dp.name}
+                                    aria-label={`${t(d.name, d.nameEn)}: ${metric.show(d[metric.key], lang)}`}
+                                    className={`dm-g${groups.of[dp.name]}${active === dp.name ? ' dm-on' : ''}`}
+                                    onMouseEnter={() => setActive(dp.name)}
+                                    onClick={() => setActive(dp.name)}
+                                    onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActive(dp.name); } }}
+                                />
+                            );
+                        })}
+                    </svg>
+                    <div className="dm-legend">
+                        <span>{metric.show(groups.low, lang)}</span>
+                        <i aria-hidden="true">{[1, 2, 3, 4, 5].map((g) => <b key={g} className={`dm-key${g}`} />)}</i>
+                        <span>{metric.show(groups.high, lang)}</span>
+                    </div>
+                    <p className="ec-source">{t('ಬಣ್ಣ ಗಾಢವಾದಷ್ಟೂ ಹೆಚ್ಚು. ಬಳ್ಳಾರಿಯಲ್ಲಿ ವಿಜಯನಗರವೂ ಸೇರಿದೆ (೨೦೧೧).', 'A stronger colour means a higher figure. Ballari includes Vijayanagara (2011).')}</p>
+                </div>
+
+                <aside className="dm-info" aria-live="polite">
+                    <Photo id={page.photo} />
+                    <div>
+                        <h2>{t(info.name, info.nameEn)}</h2>
+                        <p>{t(digits(page.special, 'kn'), page.descEn)}</p>
+                        <dl>
+                            {METRICS.map((m) => <React.Fragment key={m.key}><dt>{t(m.kn, m.en)}</dt><dd>{m.show(info[m.key], lang)}</dd></React.Fragment>)}
+                        </dl>
+                        <Link to={`/districts/${page.slug}`} className="btn btn-primary">{t('ಜಿಲ್ಲೆಯ ಪುಟ ತೆರೆಯಿರಿ', 'Open district page')} <ArrowRight size={16} aria-hidden="true" /></Link>
+                        {active === 'Ballari' && <Link to="/districts/vijayanagara" className="dm-also">{t('ವಿಜಯನಗರ ಜಿಲ್ಲೆ', 'Vijayanagara district')}</Link>}
+                    </div>
+                </aside>
+            </div>
+            <dl className="ec-stats">
+                {[[t('ಒಟ್ಟು ಜನಸಂಖ್ಯೆ', 'State population'), num(STATE_TOTALS.population, lang)], [t('ರಾಜ್ಯ ಸಾಕ್ಷರತೆ', 'State literacy'), `${digits(STATE_TOTALS.literacy, lang)}%`], [t('ವಿಸ್ತೀರ್ಣ', 'Area'), `${num(STATE_TOTALS.area, lang)} ${t('ಚ.ಕಿ.ಮೀ', 'sq km')}`], [t('ಜಿಲ್ಲೆಗಳು', 'Districts'), digits(STATE_TOTALS.districts, lang)]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+            </dl>
+        </>
+    );
+};
+
+const ListTab = () => {
+    const { t, lang } = useLang();
+    return (
+        <>
+            <div className="ec-cards">
+                {DISTRICT_LIST.map((d) => (
+                    <Link key={d.slug} to={`/districts/${d.slug}`} className="ec-tile">
+                        <Photo id={d.photo} />
+                        <span><b>{t(d.name, d.nameEn)}</b><small>{t(digits(d.special, lang), d.descEn)}</small></span>
+                    </Link>
+                ))}
+            </div>
+            <PhotoCredits ids={DISTRICT_LIST.map((d) => d.photo)} />
+        </>
+    );
+};
+
+const StatsTab = ({ metric, setMetric }) => {
+    const { t, lang } = useLang();
+    const sorted = [...ROWS].sort((a, b) => b[metric.key] - a[metric.key]);
+    return (
+        <>
+            <MetricPicker value={metric} onChange={setMetric} />
+            <section className="ec-panel">
+                <h2 className="ec-h2">{t(`${metric.kn}: ಮೊದಲ ೧೦ ಜಿಲ್ಲೆಗಳು`, `${metric.en}: top 10 districts`)}</h2>
+                <BarList label={t(metric.kn, metric.en)} items={sorted.slice(0, 10).map((d) => ({ name: t(d.name, d.nameEn), to: `/districts/${slugOf(d.nameEn)}`, value: d[metric.key], max: metric.max, text: metric.show(d[metric.key], lang) }))} />
+            </section>
+            <div className="table-wrap">
+                <table className="ec-table dm-table">
+                    <thead><tr><th scope="col">#</th><th scope="col">{t('ಜಿಲ್ಲೆ', 'District')}</th>{METRICS.map((m) => <th key={m.key} scope="col">{t(m.kn, m.en)}</th>)}</tr></thead>
+                    <tbody>
+                        {sorted.map((d, i) => (
+                            <tr key={d.nameEn}>
+                                <td>{digits(i + 1, lang)}</td>
+                                <th scope="row"><Link to={`/districts/${slugOf(d.nameEn)}`}>{t(d.name, d.nameEn)}</Link></th>
+                                {METRICS.map((m) => <td key={m.key}>{m.show(d[m.key], lang)}</td>)}
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+        </>
+    );
+};
+
 const TABS = [
-    { key: 'map', label: 'ನಕ್ಷೆ', Icon: MapPin },
-    { key: 'stats', label: 'ಅಂಕಿಅಂಶ', Icon: BarChart3 },
-    { key: 'economy', label: 'ಆರ್ಥಿಕತೆ', Icon: IndianRupee }
+    { key: 'map', kn: 'ನಕ್ಷೆ', en: 'Map', Icon: MapPin, View: MapTab },
+    { key: 'list', kn: 'ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳು', en: 'All districts', Icon: LayoutGrid, View: ListTab },
+    { key: 'stats', kn: 'ಅಂಕಿಅಂಶ', en: 'Figures', Icon: BarChart3, View: StatsTab },
 ];
 
 const DistrictStats = () => {
-    const [tab, setTab] = useState('map');
-    const [metricKey, setMetricKey] = useState('population');
-    const metric = METRICS.find((m) => m.key === metricKey);
-
-    // Districts sorted by the active metric (descending).
-    const sorted = useMemo(
-        () => [...DISTRICTS].sort((a, b) => b[metricKey] - a[metricKey]),
-        [metricKey]
-    );
-
-    // Top 10 for the chart.
-    const chartData = useMemo(
-        () => sorted.slice(0, 10).map((d) => ({ name: d.nameEn, value: d[metricKey] })),
-        [sorted, metricKey]
-    );
-
-    const topDistrict = sorted[0];
-
+    const { t } = useLang();
+    const navigate = useNavigate();
+    const [params, setParams] = useSearchParams();
+    const [metric, setMetric] = useState(METRICS[0]);
+    if (params.get('tab') === 'economy') return <Navigate to="/economy" replace />; // moved
+    const tab = TABS.find((x) => x.key === params.get('tab')) || TABS[0];
     return (
-        <div className="district-page animate-in">
-            <header className="page-header">
-                <h1 className="page-header-title">
-                    <span className="page-header-icon"><BarChart3 size={28} /></span>
-                    ಜಿಲ್ಲೆಗಳು
-                </h1>
-                <p className="page-header-subtitle">ಕರ್ನಾಟಕ ನಕ್ಷೆ, ಜನಸಂಖ್ಯೆ, ಸಾಕ್ಷರತೆ ಮತ್ತು ಆರ್ಥಿಕ ಉತ್ಪನ್ನ (ಜನಗಣತಿ ೨೦೧೧)</p>
-            </header>
-
-            <div className="district-content">
-                {/* Tab switcher */}
-                <div className="dtabs">
-                    {TABS.map((t) => (
-                        <button
-                            key={t.key}
-                            className={`dtab ${tab === t.key ? 'active' : ''}`}
-                            onClick={() => setTab(t.key)}
-                        >
-                            <t.Icon size={16} style={{ marginRight: 6, verticalAlign: 'middle' }} />
-                            {t.label}
-                        </button>
+        <div className="animate-in">
+            <PageHeader icon={MapPin} title={t('ಜಿಲ್ಲೆಗಳು', 'Districts')} subtitle={t('ನಕ್ಷೆಯಲ್ಲಿ ಒತ್ತಿ ಅಥವಾ ಪಟ್ಟಿಯಿಂದ ಆರಿಸಿ', 'Press the map, or choose from the list')} wide={1112} />
+            <div className="ec-body">
+                <div className="dm-bar">
+                <div className="dtabs" role="group" aria-label={t('ನೋಟ', 'View')}>
+                    {TABS.map(({ key, kn, en, Icon }) => (
+                        <button key={key} type="button" className={`dtab ${tab.key === key ? 'active' : ''}`} aria-pressed={tab.key === key} onClick={() => setParams(key === 'map' ? {} : { tab: key }, { replace: true })}><Icon size={16} aria-hidden="true" /> {t(kn, en)}</button>
                     ))}
                 </div>
-
-                {/* ── Tab: Map ── */}
-                {tab === 'map' && <div className="dtab-panel">
-                <MapSection />
-
-                {/* State summary cards */}
-                <div className="state-summary">
-                    <div className="summary-card">
-                        <span className="summary-value">{kn(STATE_TOTALS.population)}</span>
-                        <span className="summary-label">ಒಟ್ಟು ಜನಸಂಖ್ಯೆ</span>
-                    </div>
-                    <div className="summary-card">
-                        <span className="summary-value">{kn(STATE_TOTALS.literacy)}%</span>
-                        <span className="summary-label">ರಾಜ್ಯ ಸಾಕ್ಷರತೆ</span>
-                    </div>
-                    <div className="summary-card">
-                        <span className="summary-value">{kn(STATE_TOTALS.area)}</span>
-                        <span className="summary-label">ವಿಸ್ತೀರ್ಣ (ಚ.ಕಿ.ಮೀ)</span>
-                    </div>
-                    <div className="summary-card">
-                        <span className="summary-value">{kn(STATE_TOTALS.districts)}</span>
-                        <span className="summary-label">ಜಿಲ್ಲೆಗಳು</span>
-                    </div>
+                <select className="dm-jump" value="" aria-label={t('ಜಿಲ್ಲೆ ಆರಿಸಿ', 'Choose a district')} onChange={(e) => navigate(`/districts/${e.target.value}`)}>
+                    <option value="" disabled>{t('ಜಿಲ್ಲೆ ಆರಿಸಿ', 'Choose a district')}</option>
+                    {DISTRICT_LIST.map((d) => <option key={d.slug} value={d.slug}>{t(d.name, d.nameEn)}</option>)}
+                </select>
                 </div>
-                </div>}
-
-                {/* ── Tab: Stats (metric + chart + table) ── */}
-                {tab === 'stats' && <div className="dtab-panel">
-                {/* Metric selector */}
-                <div className="metric-bar">
-                    {METRICS.map((m) => (
-                        <button
-                            key={m.key}
-                            className={`metric-btn ${metricKey === m.key ? 'active' : ''}`}
-                            onClick={() => setMetricKey(m.key)}
-                        >
-                            <m.Icon size={15} style={{ marginRight: 5, verticalAlign: 'middle' }} />
-                            {m.short}
-                        </button>
-                    ))}
-                </div>
-
-                {/* Top-10 chart */}
-                <div className="chart-panel panel">
-                    <h3 className="chart-title">
-                        ಅಗ್ರ ೧೦ ಜಿಲ್ಲೆಗಳು — {metric.label}
-                    </h3>
-                    <div className="chart-wrap">
-                        <ResponsiveContainer width="100%" height={360}>
-                            <BarChart data={chartData} margin={{ top: 10, right: 20, left: 0, bottom: 60 }}>
-                                <CartesianGrid strokeDasharray="3 3" stroke="rgba(128,128,128,0.2)" />
-                                <XAxis
-                                    dataKey="name"
-                                    stroke="#888"
-                                    fontSize={11}
-                                    angle={-40}
-                                    textAnchor="end"
-                                    interval={0}
-                                />
-                                <YAxis stroke="#888" fontSize={11} />
-                                <RechartsTooltip
-                                    contentStyle={{ backgroundColor: 'var(--bg-surface-elevated)', borderColor: 'var(--border-glass-color)', borderRadius: '8px' }}
-                                    formatter={(value) => [metric.fmt(value), metric.short]}
-                                />
-                                <Bar dataKey="value" name={metric.short} fill={metric.color} radius={[6, 6, 0, 0]} />
-                            </BarChart>
-                        </ResponsiveContainer>
-                    </div>
-                    <p className="chart-note">
-                        <MapPin size={13} style={{ verticalAlign: 'middle' }} /> ಅತಿ ಹೆಚ್ಚು {metric.short}: <strong>{topDistrict.name}</strong> ({metric.fmt(topDistrict[metricKey])})
-                    </p>
-                </div>
-
-                {/* Full table */}
-                <div className="table-wrap">
-                    <table className="wiki-table district-table">
-                        <thead>
-                            <tr>
-                                <th>#</th>
-                                <th>ಜಿಲ್ಲೆ</th>
-                                <th>ಜನಸಂಖ್ಯೆ</th>
-                                <th>ಸಾಕ್ಷರತೆ</th>
-                                <th>ಸಾಂದ್ರತೆ</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {sorted.map((d, i) => (
-                                <tr key={d.nameEn}>
-                                    <td>{kn(i + 1)}</td>
-                                    <td>
-                                        <strong>{d.name}</strong>
-                                        <span className="td-en"> {d.nameEn}</span>
-                                    </td>
-                                    <td>{kn(d.population)}</td>
-                                    <td>{kn(d.literacy)}%</td>
-                                    <td>{kn(d.density)}</td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
-
-                <p className="district-source">
-                    <BarChart3 size={14} style={{ verticalAlign: "-2px" }} /> ಮೂಲ: ಭಾರತ ಜನಗಣತಿ ೨೦೧೧ (Census of India 2011). ನವೀಕೃತ ಅಂಕಿಅಂಶಗಳಿಗೆ ಅಧಿಕೃತ ಮೂಲಗಳನ್ನು ನೋಡಿ.
+                <tab.View metric={metric} setMetric={setMetric} />
+                <p className="ec-source dm-source">
+                    {t('ಮೂಲ: ಭಾರತ ಜನಗಣತಿ ೨೦೧೧; ಆರ್ಥಿಕ ಅಂಕಿಗಳು data.gov.in, ೨೦೧೯-೨೦. ನಕ್ಷೆ:', 'Sources: Census of India 2011; economic figures from data.gov.in, 2019-20. Map:')}{' '}
+                    <a href="https://github.com/udit-001/india-maps-data" target="_blank" rel="noopener noreferrer">india-maps-data</a>
                 </p>
-                </div>}
-
-                {/* ── Tab: Economy (GDDP) ── */}
-                {tab === 'economy' && <div className="dtab-panel">
-                <EconomySection />
-
-                <p className="district-source">
-                    <BarChart3 size={14} style={{ verticalAlign: "-2px" }} /> ಆರ್ಥಿಕ ಮೂಲ: data.gov.in — District Income &amp; Per Capita Income (೨೦೧೯-೨೦, ಪ್ರಸ್ತುತ ಬೆಲೆ). ತಾಲ್ಲೂಕು ಅಂಕಿಅಂಶಗಳನ್ನು ಜಿಲ್ಲೆಗಳಾಗಿ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ.
-                </p>
-                </div>}
             </div>
         </div>
     );

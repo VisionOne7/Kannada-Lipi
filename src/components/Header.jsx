@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { NavLink, useLocation } from 'react-router-dom';
-import { ChevronDown, ArrowRight, Smile, Flame, Gamepad2, Sun, Moon, Compass, Search, Trophy, ALargeSmall, X } from 'lucide-react';
+import { NavLink } from 'react-router-dom';
+import { Sun, Moon, Search, ALargeSmall, X } from 'lucide-react';
 import { UI_EVENTS, emit } from '../lib/ui';
 import { usePref } from '../lib/prefs';
-import { KARNATAKA_SECTIONS, KARNATAKA_PATHS } from '../data/karnatakaSections';
+import { NAV_GROUPS } from '../data/siteNav';
+import { NavDropdown, MenuTiles } from './NavLinks';
 import GitHubStar from './GitHubStar';
 import InstallApp from './InstallApp';
 import { useLang } from '../lib/i18n';
@@ -13,7 +14,7 @@ import './Header.css';
 const Header = () => {
     const [theme, setTheme] = useState(localStorage.getItem('kannadalipi_theme') || 'light');
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const location = useLocation();
+    const closeRef = useRef(null);
     const { lang, setLang, t } = useLang();
 
     useEffect(() => {
@@ -22,16 +23,17 @@ const Header = () => {
     }, [theme]);
 
     useEffect(() => {
-        if (isMenuOpen) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = '';
-        }
+        if (!isMenuOpen) return undefined;
+        // Hold the page still, move focus into the menu, and give it back on closing.
+        const opener = document.activeElement;
+        document.body.style.overflow = 'hidden';
+        closeRef.current?.focus({ preventScroll: true });
         const onKey = (e) => e.key === 'Escape' && setIsMenuOpen(false);
-        if (isMenuOpen) window.addEventListener('keydown', onKey);
+        window.addEventListener('keydown', onKey);
         return () => {
             document.body.style.overflow = '';
             window.removeEventListener('keydown', onKey);
+            opener?.focus?.({ preventScroll: true });
         };
     }, [isMenuOpen]);
 
@@ -61,63 +63,6 @@ const Header = () => {
         setIsMenuOpen(false);
     };
 
-    // Daily challenge + games share one menu entry so the header stays compact.
-    const playLinks = (
-        <>
-            <NavLink to="/challenge" className="nav-link" onClick={closeMenu}><Flame size={15} /> {t('ಇಂದಿನ ಸವಾಲು', 'Daily challenge')}</NavLink>
-            <NavLink to="/games" className="nav-link" onClick={closeMenu}><Gamepad2 size={15} /> {t('ಆಟಗಳು', 'Games')}</NavLink>
-        </>
-    );
-    const playActive = ['/challenge', '/games'].includes(location.pathname);
-    const karnatakaActive = KARNATAKA_PATHS.includes(location.pathname);
-
-    const linkHome = <NavLink to="/" className="nav-link" onClick={closeMenu}>{t('ಮುಖಪುಟ', 'Home')}</NavLink>;
-    const linkLearn = <NavLink to="/learn" className="nav-link" onClick={closeMenu}>{t('ಕಲಿಯಿರಿ', 'Learn')}</NavLink>;
-    const linkKids = <NavLink to="/kids" className="nav-link nav-link-kids" onClick={closeMenu}><Smile size={15} /> {t('ಮಕ್ಕಳು', 'Kids')}</NavLink>;
-
-    // Mobile: flat list (the panel scrolls).
-    const navLinksCoding = (
-        <>
-            {linkHome}{linkLearn}{linkKids}{playLinks}
-        </>
-    );
-
-    // Desktop: challenge + games collapsed into a dropdown.
-    const navLinksCodingDesktop = (
-        <>
-            {linkHome}{linkLearn}{linkKids}
-            <div className="nav-dropdown">
-                <button className={`nav-link nav-dropdown-trigger${playActive ? ' active' : ''}`}>
-                    {t('ಆಟ & ಸವಾಲು', 'Play')} <ChevronDown size={14} className="nav-dropdown-caret" />
-                </button>
-                <div className="nav-dropdown-menu">
-                    {playLinks}
-                </div>
-            </div>
-        </>
-    );
-
-    // Mobile: the Karnataka hub, then each section as a flat list.
-    const karnatakaLinks = (
-        <>
-            <NavLink to="/karnataka" end className="nav-link nav-link-special" onClick={closeMenu}><Compass size={15} /> {t('ಕರ್ನಾಟಕ ಮುಖಪುಟ', 'Karnataka home')}</NavLink>
-            {KARNATAKA_SECTIONS.map(({ id, path, icon: Icon, title, titleEn }) => (
-                <NavLink key={id} to={path} className="nav-link nav-link-special" onClick={closeMenu}><Icon size={15} /> {t(title, titleEn)}</NavLink>
-            ))}
-        </>
-    );
-
-    // Leave the hover menu closed after a pick (focus would keep it open).
-    const pickFromMenu = (e) => { closeMenu(); e.currentTarget.blur(); };
-
-    const navLinksGeneral = (
-        <>
-            <NavLink to="/progress" className="nav-link" onClick={closeMenu}><Trophy size={15} /> {t('ನನ್ನ ಕಲಿಕೆ', 'My learning')}</NavLink>
-            {karnatakaLinks}
-            <NavLink to="/about" className="nav-link" onClick={closeMenu}>{t('ನಮ್ಮ ಬಗ್ಗೆ', 'About')}</NavLink>
-        </>
-    );
-
     return (
         <header className="header">
             <div className="header-content">
@@ -126,41 +71,10 @@ const Header = () => {
                     <span className="logo-text">ಕನ್ನಡ ಲಿಪಿ</span>
                 </NavLink>
 
-                {/* Desktop nav — rendered inline. Karnataka pages live in a
-                    dropdown so the bar never overflows. */}
-                <nav className="nav nav-desktop">
-                    <div className="nav-group nav-group-coding">
-                        {navLinksCodingDesktop}
-                    </div>
-                    <div className="nav-divider"></div>
-                    <div className="nav-group nav-group-general">
-                        <div className="nav-dropdown">
-                            <NavLink
-                                to="/karnataka"
-                                className={() => `nav-link nav-dropdown-trigger${karnatakaActive ? ' active' : ''}`}
-                                onClick={closeMenu}
-                            >
-                                {t('ಕರ್ನಾಟಕ', 'Karnataka')} <ChevronDown size={14} className="nav-dropdown-caret" />
-                            </NavLink>
-                            <div className="nav-dropdown-menu nav-mega">
-                                <div className="nav-mega-grid">
-                                    {KARNATAKA_SECTIONS.map(({ id, path, icon: Icon, title, titleEn, desc, descEn }) => (
-                                        <NavLink key={id} to={path} className="nav-mega-item" onClick={pickFromMenu}>
-                                            <span className="nav-mega-icon"><Icon size={18} aria-hidden="true" /></span>
-                                            <span className="nav-mega-text">
-                                                <span className="nav-mega-title">{t(title, titleEn)}</span>
-                                                <span className="nav-mega-desc">{t(desc, descEn)}</span>
-                                            </span>
-                                        </NavLink>
-                                    ))}
-                                </div>
-                                <NavLink to="/karnataka" end className="nav-mega-all" onClick={pickFromMenu}>
-                                    {t('ಕರ್ನಾಟಕ ವಿಭಾಗದ ಎಲ್ಲವನ್ನೂ ನೋಡಿ', 'See everything in Karnataka')} <ArrowRight size={15} aria-hidden="true" />
-                                </NavLink>
-                            </div>
-                        </div>
-                        <NavLink to="/about" className="nav-link" onClick={closeMenu}>{t('ನಮ್ಮ ಬಗ್ಗೆ', 'About')}</NavLink>
-                    </div>
+                <nav className="nav-desktop" aria-label={t('ಮುಖ್ಯ ಮೆನು', 'Main menu')}>
+                    <NavLink to="/" className="nav-link">{t('ಮುಖಪುಟ', 'Home')}</NavLink>
+                    {NAV_GROUPS.map((g) => <NavDropdown key={g.id} group={g} />)}
+                    <NavLink to="/about" className="nav-link">{t('ನಮ್ಮ ಬಗ್ಗೆ', 'About')}</NavLink>
                 </nav>
 
                 <div className="header-actions">
@@ -177,17 +91,6 @@ const Header = () => {
                     <GitHubStar className="gh-star-header" />
                     <InstallApp />
                     <button
-                        className={`hamburger-btn ${isMenuOpen ? 'active' : ''}`}
-                        onClick={toggleMenu}
-                        aria-label="Toggle navigation menu"
-                        aria-expanded={isMenuOpen}
-                    >
-                        <span className="hamburger-line"></span>
-                        <span className="hamburger-line"></span>
-                        <span className="hamburger-line"></span>
-                    </button>
-
-                    <button
                         className="theme-btn lang-btn"
                         onClick={() => setLang(lang === 'en' ? 'kn' : 'en')}
                         title={lang === 'en' ? 'ಕನ್ನಡ ಇಂಟರ್ಫೇಸ್' : 'English interface'}
@@ -199,10 +102,21 @@ const Header = () => {
                     <button
                         className="theme-btn"
                         onClick={toggleTheme}
-                        title={theme === 'dark' ? 'ಬೆಳಕಿನ ಥೀಮ್' : 'ಕತ್ತಲೆ ಥೀಮ್'}
-                        aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                        title={theme === 'dark' ? t('ಬೆಳಕಿನ ಥೀಮ್', 'Light theme') : t('ಕತ್ತಲೆ ಥೀಮ್', 'Dark theme')}
+                        aria-label={theme === 'dark' ? t('ಬೆಳಕಿನ ಥೀಮ್', 'Light theme') : t('ಕತ್ತಲೆ ಥೀಮ್', 'Dark theme')}
                     >
                         {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+                    </button>
+
+                    <button
+                        className={`hamburger-btn ${isMenuOpen ? 'active' : ''}`}
+                        onClick={toggleMenu}
+                        aria-label={t('ಮೆನು', 'Menu')}
+                        aria-expanded={isMenuOpen}
+                    >
+                        <span className="hamburger-line"></span>
+                        <span className="hamburger-line"></span>
+                        <span className="hamburger-line"></span>
                     </button>
                 </div>
             </div>
@@ -211,9 +125,13 @@ const Header = () => {
             {createPortal(
                 <>
                     <div className={`nav-overlay ${isMenuOpen ? 'active' : ''}`} onClick={closeMenu}></div>
-                    <nav className={`nav nav-mobile ${isMenuOpen ? 'nav-open' : ''}`} aria-label="ಮುಖ್ಯ ಮೆನು">
-                        <button className="mobile-close" onClick={closeMenu} aria-label={t('ಮೆನು ಮುಚ್ಚಿ', 'Close menu')}><X size={20} /></button>
-                        <GitHubStar />
+                    <nav className={`nav-mobile ${isMenuOpen ? 'nav-open' : ''}`} aria-label={t('ಎಲ್ಲಾ ಪುಟಗಳು', 'All pages')}>
+                        <div className="mm-head">
+                            <img src="/images/logo.png" alt="" />
+                            <span>ಕನ್ನಡ ಲಿಪಿ</span>
+                            <button ref={closeRef} className="mobile-close" onClick={closeMenu} aria-label={t('ಮೆನು ಮುಚ್ಚಿ', 'Close menu')}><X size={20} /></button>
+                        </div>
+                        <MenuTiles onPick={closeMenu} />
                         <div className="mobile-text-size" role="group" aria-label={t('ಅಕ್ಷರದ ಗಾತ್ರ', 'Text size')}>
                             <ALargeSmall size={18} aria-hidden="true" />
                             <span>{t('ಅಕ್ಷರದ ಗಾತ್ರ', 'Text size')}</span>
@@ -229,14 +147,7 @@ const Header = () => {
                                 </button>
                             ))}
                         </div>
-                        <div className="mobile-nav-section">
-                            <h4 className="mobile-nav-heading">{t('ಕೋಡಿಂಗ್', 'Coding')}</h4>
-                            {navLinksCoding}
-                        </div>
-                        <div className="mobile-nav-section">
-                            <h4 className="mobile-nav-heading">{t('ಇತರೆ', 'General')}</h4>
-                            {navLinksGeneral}
-                        </div>
+                        <GitHubStar />
                     </nav>
                 </>,
                 document.body

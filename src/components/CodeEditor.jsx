@@ -11,6 +11,7 @@ import { useLang } from '../lib/i18n';
 import { usePref } from '../lib/prefs';
 import { UI_EVENTS } from '../lib/ui';
 import TurtleCanvas from './TurtleCanvas';
+import SwaraPlayer from './SwaraPlayer';
 import OutputText from './OutputText';
 import VirtualKeyboard from './VirtualKeyboard';
 import ProgramsPanel from './ProgramsPanel';
@@ -51,6 +52,7 @@ const CodeEditor = ({ autoDemo = false }) => {
     const [code, setCode] = useState(shouldDemo ? '' : (sharedOrSaved || DEMO_CODE));
     const [output, setOutput] = useState('');
     const [turtle, setTurtle] = useState(null);
+    const [music, setMusic] = useState(null);
     const [variables, setVariables] = useState(null);
     const [showVars, setShowVars] = useState(false);
     const [errorLine, setErrorLine] = useState(null);
@@ -181,6 +183,7 @@ const CodeEditor = ({ autoDemo = false }) => {
     const applyResult = (result) => {
         setOutput(result.output);
         setTurtle(result.turtle || null);
+        setMusic(result.music || null);
         setVariables(result.variables || null);
         setErrorLine(result.success ? null : result.line || null);
     };
@@ -192,6 +195,7 @@ const CodeEditor = ({ autoDemo = false }) => {
             changeCode('');
             setOutput('');
             setTurtle(null);
+            setMusic(null);
             setVariables(null);
         }
     };
@@ -201,6 +205,7 @@ const CodeEditor = ({ autoDemo = false }) => {
         changeCode(text);
         setOutput('');
         setTurtle(null);
+        setMusic(null);
         setVariables(null);
     };
 
@@ -421,8 +426,8 @@ const CodeEditor = ({ autoDemo = false }) => {
                             <button className={`btn ${isKeyboardVisible ? 'btn-accent' : 'btn-secondary'}`} onClick={() => setKeyboardVisible(!isKeyboardVisible)} aria-pressed={isKeyboardVisible}>
                                 <Keyboard size={14} /> {t('ಕೀಬೋರ್ಡ್', 'Keyboard')}
                             </button>
-                            <button className="btn btn-secondary" onClick={() => setShowPrograms(true)}>
-                                <FolderOpen size={14} /> {t('ನನ್ನ ಪ್ರೋಗ್ರಾಂಗಳು', 'My programs')}
+                            <button className="btn btn-secondary programs-btn" onClick={() => setShowPrograms(true)} aria-label={t('ನನ್ನ ಪ್ರೋಗ್ರಾಂಗಳು', 'My programs')} title={t('ನನ್ನ ಪ್ರೋಗ್ರಾಂಗಳು', 'My programs')}>
+                                <FolderOpen size={14} /> <span>{t('ನನ್ನ ಪ್ರೋಗ್ರಾಂಗಳು', 'My programs')}</span>
                             </button>
                             <span className="btn-group-icons">
                                 {iconBtn(Copy, t('ನಕಲಿಸಿ', 'Copy'), copyToClipboard)}
@@ -550,6 +555,7 @@ const CodeEditor = ({ autoDemo = false }) => {
                                 <TurtleCanvas turtle={turtle} compact />
                             </div>
                         )}
+                        {music && <SwaraPlayer music={music} />}
                         <OutputText
                             text={output}
                             placeholder={turtle ? '' : t('ಕೋಡ್ ರನ್ ಮಾಡಿದಾಗ ಇಲ್ಲಿ ಫಲಿತಾಂಶ ಕಾಣಿಸುತ್ತದೆ...', 'Run your code to see the result here...')}

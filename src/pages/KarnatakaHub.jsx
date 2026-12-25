@@ -1,99 +1,83 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
-import { Compass, HelpCircle, Code2, ArrowRight } from 'lucide-react';
-import PageHeader from '../components/PageHeader';
+import { Link } from 'react-router-dom';
+import { Code2, ArrowRight } from 'lucide-react';
 import KarnatakaCard from '../components/KarnatakaCard';
+import EncyclopediaSearch from '../components/EncyclopediaSearch';
+import OnThisDay from '../components/OnThisDay';
+import { Photo, PhotoCredits } from '../components/Photo';
 import { KARNATAKA_SECTIONS } from '../data/karnatakaSections';
-import { DISTRICTS } from '../data/districtStats';
-import { WONDERS } from '../data/wonders';
-import { SCHEMES } from '../data/schemes';
-import { ESERVICES } from '../data/eServices';
-import { STUDENT_RESOURCES } from '../data/studentResources';
+import { TOPICS } from '../data/karnatakaTopics';
 import { useLang } from '../lib/i18n';
+import './Encyclopedia.css';
 import './KarnatakaHub.css';
 
-const KN_DIGITS = ['೦', '೧', '೨', '೩', '೪', '೫', '೬', '೭', '೮', '೯'];
-const kn = (num) => String(num).replace(/[0-9]/g, (d) => KN_DIGITS[d]);
-
 const FACTS = [
-    { label: 'ರಾಜಧಾನಿ', en: 'Capital', value: 'ಬೆಂಗಳೂರು', valueEn: 'Bengaluru' },
-    { label: 'ರಚನೆ', en: 'Formed', value: '೧ ನವೆಂಬರ್ ೧೯೫೬', valueEn: '1 November 1956' },
-    { label: 'ಜಿಲ್ಲೆಗಳು', en: 'Districts', value: '೩೧', valueEn: '31' },
-    { label: 'ವಿಸ್ತೀರ್ಣ', en: 'Area', value: '೧,೯೧,೭೯೧ ಚ.ಕಿ.ಮೀ', valueEn: '1,91,791 sq km' },
-    { label: 'ಜ್ಞಾನಪೀಠ ಪ್ರಶಸ್ತಿಗಳು', en: 'Jnanpith awards', value: '೮', valueEn: '8' },
+    ['ರಾಜಧಾನಿ', 'Capital', 'ಬೆಂಗಳೂರು', 'Bengaluru'],
+    ['ರಚನೆ', 'Formed', '೧ ನವೆಂಬರ್ ೧೯೫೬', '1 November 1956'],
+    ['ಜಿಲ್ಲೆಗಳು', 'Districts', '೩೧', '31'],
+    ['ವಿಸ್ತೀರ್ಣ', 'Area', '೧,೯೧,೭೯೧ ಚ.ಕಿ.ಮೀ', '1,91,791 sq km'],
+    ['ಜ್ಞಾನಪೀಠ ಪ್ರಶಸ್ತಿಗಳು', 'Jnanpith awards', '೮', '8'],
 ];
 
-// Counted from the data each page shows
-const STATS = {
-    culture: (n) => [`${n(16)} ವಿಷಯಗಳು`, `${n(16)} topics`],
-    districts: (n) => [`${n(DISTRICTS.length)} ಜಿಲ್ಲೆಗಳ ಅಂಕಿಅಂಶ`, `${n(DISTRICTS.length)} district profiles`],
-    wonders: (n) => [`${n(WONDERS.length)} ಅದ್ಭುತಗಳು`, `${n(WONDERS.length)} wonders`],
-    schemes: (n) => [`${n(SCHEMES.length)} ಯೋಜನೆಗಳು`, `${n(SCHEMES.length)} schemes`],
-    services: (n) => [`${n(ESERVICES.length)} ಸೇವೆಗಳು`, `${n(ESERVICES.length)} services`],
-    students: (n) => [`${n(STUDENT_RESOURCES.length)} ಪೋರ್ಟಲ್‌ಗಳು`, `${n(STUDENT_RESOURCES.length)} portals`],
-};
+const SECTION_PHOTOS = { culture: 'w-belur', districts: 'd-kodagu', timeline: 't-banavasi', economy: 'd-chikkamagaluru', quiz: 'w-gol-gumbaz', services: 'd-bengaluru-urban' };
 
-const explore = KARNATAKA_SECTIONS.filter((s) => s.group === 'explore');
-const services = KARNATAKA_SECTIONS.filter((s) => s.group === 'services');
+// Good first things to open
+const START = [
+    ['/karnataka/culture?s=places-hampi', 'ಹಂಪಿ', 'Hampi'],
+    ['/districts/mysuru', 'ಮೈಸೂರು', 'Mysuru'],
+    ['/karnataka/culture?s=wonders', 'ಅದ್ಭುತಗಳು', 'Wonders'],
+    ['/karnataka/culture?s=personalities', 'ಪ್ರಸಿದ್ಧ ವ್ಯಕ್ತಿಗಳು', 'Notable people'],
+];
 
 const KarnatakaHub = () => {
-    const { t, lang } = useLang();
-    const stat = (id) => {
-        if (!STATS[id]) return undefined;
-        const [knText, enText] = STATS[id](lang === 'en' ? String : kn);
-        return t(knText, enText);
-    };
-
+    const { t } = useLang();
     return (
         <div className="kh-page animate-in">
-            <PageHeader
-                icon={Compass}
-                title={t('ಕರ್ನಾಟಕ', 'Karnataka')}
-                subtitle={t('ನಮ್ಮ ನಾಡಿನ ಇತಿಹಾಸ, ಸಂಸ್ಕೃತಿ, ಅಂಕಿಅಂಶಗಳು ಮತ್ತು ಸರ್ಕಾರಿ ಸೇವೆಗಳು — ಎಲ್ಲವೂ ಒಂದೇ ಕಡೆ', 'History, culture, statistics and government services of the state, all in one place')}
-            />
+            <header className="kh-hero">
+                <div className="kh-hero-in">
+                    <div>
+                        <h1>{t('ಕರ್ನಾಟಕ ವಿಶ್ವಕೋಶ', 'Karnataka encyclopedia')}</h1>
+                        <p>{t('೩೧ ಜಿಲ್ಲೆಗಳು, ಕದಂಬರಿಂದ ಇಂದಿನವರೆಗಿನ ಇತಿಹಾಸ, ಕಲೆ, ಜನ ಮತ್ತು ಉದ್ಯಮ. ನಮ್ಮ ನಾಡಿನ ಬಗ್ಗೆ ಕನ್ನಡದಲ್ಲೇ ತಿಳಿಯಿರಿ.', 'Its 31 districts, its history from the Kadambas to today, its arts, people and industry, all in one place.')}</p>
+                        <EncyclopediaSearch />
+                        <p className="kh-start">
+                            {START.map(([to, kn, en]) => <Link key={to} to={to}>{t(kn, en)}</Link>)}
+                        </p>
+                    </div>
+                    <Photo id="w-hampi" credit eager className="kh-photo" />
+                </div>
+            </header>
 
             <div className="kh-body">
                 <dl className="kh-facts">
-                    {FACTS.map((f) => (
-                        <div key={f.en} className="kh-fact">
-                            <dt>{t(f.label, f.en)}</dt>
-                            <dd>{t(f.value, f.valueEn)}</dd>
-                        </div>
-                    ))}
+                    {FACTS.map(([kn, en, value, valueEn]) => <div key={en}><dt>{t(kn, en)}</dt><dd>{t(value, valueEn)}</dd></div>)}
                 </dl>
 
-                <section className="kh-section">
-                    <h2 className="kh-h2">{t('ಅನ್ವೇಷಿಸಿ', 'Explore')}{lang !== 'en' && <span>Explore</span>}</h2>
-                    <div className="kc-grid">
-                        {explore.map((s, i) => <KarnatakaCard key={s.id} section={s} stat={stat(s.id)} featured={i === 0} />)}
+                <section>
+                    <h2 className="kh-h2">{t('ಅನ್ವೇಷಿಸಿ', 'Explore')}</h2>
+                    <div className="kc-grid kc-photos">
+                        {KARNATAKA_SECTIONS.map((s) => <KarnatakaCard key={s.id} section={s} photo={SECTION_PHOTOS[s.id]} />)}
+                    </div>
+                    <PhotoCredits ids={Object.values(SECTION_PHOTOS)} />
+                </section>
+
+                <section>
+                    <h2 className="kh-h2">{t('ವಿಷಯ ಆರಿಸಿ', 'Pick a topic')}</h2>
+                    <div className="kh-topics">
+                        {TOPICS.map(([id, Icon, kn, en]) => (
+                            <Link key={id} to={id === 'about' ? '/karnataka/culture' : `/karnataka/culture?s=${id}`}><Icon size={18} aria-hidden="true" /> {t(kn, en)}</Link>
+                        ))}
                     </div>
                 </section>
 
-                <section className="kh-section">
-                    <h2 className="kh-h2">{t('ಸೇವೆಗಳು ಮತ್ತು ಮಾಹಿತಿ', 'Services & information')}{lang !== 'en' && <span>Services & information</span>}</h2>
-                    <div className="kc-grid">
-                        {services.map((s) => <KarnatakaCard key={s.id} section={s} stat={stat(s.id)} />)}
-                    </div>
-                </section>
-
-                <section className="kh-cta">
-                    <div className="kh-cta-item">
-                        <span className="kh-cta-icon"><HelpCircle size={22} aria-hidden="true" /></span>
-                        <div>
-                            <h3>{t('ನಿಮಗೆ ಕರ್ನಾಟಕ ಎಷ್ಟು ಗೊತ್ತು?', 'How well do you know Karnataka?')}</h3>
-                            <p>{t('ರಸಪ್ರಶ್ನೆಯಲ್ಲಿ ನಿಮ್ಮ ಜ್ಞಾನ ಪರೀಕ್ಷಿಸಿ, ಅಂಕವನ್ನು ಸ್ನೇಹಿತರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ.', 'Test yourself in the quiz and share your score with friends.')}</p>
-                        </div>
-                        <NavLink to="/quiz" className="btn btn-primary">{t('ರಸಪ್ರಶ್ನೆ ಆಡಿ', 'Play the quiz')} <ArrowRight size={16} /></NavLink>
-                    </div>
-                    <div className="kh-cta-item">
-                        <span className="kh-cta-icon"><Code2 size={22} aria-hidden="true" /></span>
-                        <div>
-                            <h3>{t('ಕನ್ನಡದಲ್ಲೇ ಕೋಡ್ ಮಾಡಿ', 'Code in Kannada')}</h3>
-                            <p>{t('ಕನ್ನಡ ಲಿಪಿಯಲ್ಲಿ ನಿಮ್ಮ ಮೊದಲ ಪ್ರೋಗ್ರಾಂ ಬರೆಯಿರಿ — ಪಾಠಗಳು ಹಂತ ಹಂತವಾಗಿ ಕಲಿಸುತ್ತವೆ.', 'Write your first K-Lipi program. The lessons take you step by step.')}</p>
-                        </div>
-                        <NavLink to="/learn" className="btn btn-secondary">{t('ಕಲಿಯಿರಿ', 'Learn')} <ArrowRight size={16} /></NavLink>
-                    </div>
-                </section>
+                <div className="kh-pair">
+                    <OnThisDay />
+                    <section className="kh-code">
+                        <Code2 size={24} aria-hidden="true" />
+                        <h2>{t('ಈ ಮಾಹಿತಿಯಿಂದ ಕೋಡ್ ಬರೆಯಿರಿ', 'Code with this data')}</h2>
+                        <p>{t('ಜಿಲ್ಲೆಗಳ ಜನಸಂಖ್ಯೆ, ಸಾಕ್ಷರತೆ ಮತ್ತು ವಿಸ್ತೀರ್ಣವನ್ನು ನಿಮ್ಮ ಪ್ರೋಗ್ರಾಂನಲ್ಲೇ ಬಳಸಿ.', 'Use district population, literacy and area in your own programs.')}</p>
+                        <Link to="/learn?lesson=25">{t('ಪಾಠ ತೆರೆಯಿರಿ', 'Open the lesson')} <ArrowRight size={16} aria-hidden="true" /></Link>
+                    </section>
+                </div>
             </div>
         </div>
     );

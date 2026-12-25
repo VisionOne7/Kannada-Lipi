@@ -2,14 +2,14 @@ import React, { useMemo } from 'react';
 import { NavLink } from 'react-router-dom';
 import {
     Trophy, BookOpen, Turtle, Flame, FolderHeart, ArrowRight, Lock, Award, Footprints, Repeat,
-    Mountain, Target, GraduationCap, Crown, Rocket, Calculator, GitBranch, Type, List, RefreshCw, Clock,
+    Mountain, Target, GraduationCap, Crown, Rocket, Calculator, GitBranch, Type, List, RefreshCw, Clock, Shapes, PenTool, Music, MapPin,
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import { readProgress, BADGES } from '../lib/progress';
 import { useLang } from '../lib/i18n';
 import './Progress.css';
 
-const ICONS = { Footprints, Repeat, Mountain, Target, GraduationCap, Turtle, Crown, Flame, FolderHeart, Rocket, Calculator, GitBranch, Type, List, RefreshCw, Clock };
+const ICONS = { Footprints, Repeat, Mountain, Target, GraduationCap, Turtle, Crown, Flame, FolderHeart, Rocket, Calculator, GitBranch, Type, List, RefreshCw, Clock, Shapes, PenTool, Music, MapPin };
 const KN = ['೦', '೧', '೨', '೩', '೪', '೫', '೬', '೭', '೮', '೯'];
 
 // A progress ring drawn with SVG: the stroke fills as the topic is completed.
@@ -43,9 +43,10 @@ const Progress = () => {
     return (
         <div className="pg-page animate-in">
             <PageHeader
+                wide={1112}
                 icon={Trophy}
                 title={t('ನನ್ನ ಕಲಿಕೆ', 'My learning')}
-                subtitle={t('ನೀವು ಕಲಿತದ್ದು, ಗಳಿಸಿದ ಬ್ಯಾಡ್ಜ್‌ಗಳು ಮತ್ತು ಮುಂದಿನ ಹೆಜ್ಜೆ — ಎಲ್ಲವೂ ಈ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತದೆ', 'What you have learned, badges you have earned and your next step. All of it stays on this device.')}
+                subtitle={t('ನೀವು ಕಲಿತದ್ದು, ಗಳಿಸಿದ ಬ್ಯಾಡ್ಜ್‌ಗಳು ಮತ್ತು ಮುಂದಿನ ಹೆಜ್ಜೆ. ಎಲ್ಲವೂ ಈ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತದೆ', 'What you have learned, badges you have earned and your next step. All of it stays on this device.')}
             />
 
             <div className="pg-body">

@@ -80,6 +80,25 @@ const turn = (t, deg) => {
     push(t, { type: 'turn', heading: t.heading });
 };
 
+// A closed shape centred on the turtle, turned to face the way the turtle faces.
+// `points` are [right, up] offsets as seen by the turtle.
+const shape = (t, name, points, fill) => {
+    const rad = (t.heading * Math.PI) / 180;
+    const [sin, cos] = [Math.sin(rad), Math.cos(rad)];
+    push(t, {
+        type: 'poly',
+        points: points.map(([x, y]) => [t.x + x * cos + y * sin, t.y - x * sin + y * cos]),
+        color: t.color,
+        width: t.width,
+        fill: fill === undefined ? null : toColor(fill, name),
+    });
+};
+const rect = (w, h) => [[-w / 2, -h / 2], [-w / 2, h / 2], [w / 2, h / 2], [w / 2, -h / 2]];
+const around = (radii) => radii.map((r, i) => {
+    const a = (i / radii.length) * Math.PI * 2;
+    return [r * Math.sin(a), r * Math.cos(a)];
+});
+
 // Each command: (turtle, args[]) => void. Names are plain Kannada identifiers,
 // so a user function with the same name always wins.
 export const TURTLE_COMMANDS = {
@@ -98,6 +117,16 @@ export const TURTLE_COMMANDS = {
     'ಚುಕ್ಕೆ': (t, a) => {
         const size = a[0] === undefined ? 8 : Math.abs(num(a[0], 'ಚುಕ್ಕೆ'));
         push(t, { type: 'dot', x: t.x, y: t.y, size, color: a[1] !== undefined ? toColor(a[1], 'ಚುಕ್ಕೆ') : t.color });
+    },
+    'ಚೌಕ': (t, a) => { const s = Math.abs(num(a[0], 'ಚೌಕ')); shape(t, 'ಚೌಕ', rect(s, s), a[1]); },
+    'ಆಯತ': (t, a) => shape(t, 'ಆಯತ', rect(Math.abs(num(a[0], 'ಆಯತ')), Math.abs(num(a[1], 'ಆಯತ'))), a[2]),
+    'ತ್ರಿಕೋನ': (t, a) => {
+        const r = Math.abs(num(a[0], 'ತ್ರಿಕೋನ')) / Math.sqrt(3); // equal sides of the given length
+        shape(t, 'ತ್ರಿಕೋನ', around([r, r, r]), a[1]);
+    },
+    'ನಕ್ಷತ್ರ': (t, a) => {
+        const r = Math.abs(num(a[0], 'ನಕ್ಷತ್ರ')) / 2;
+        shape(t, 'ನಕ್ಷತ್ರ', around(Array.from({ length: 10 }, (_, i) => (i % 2 ? r * 0.382 : r))), a[1]);
     },
     'ಹೋಗು': (t, a) => {
         const nx = num(a[0], 'ಹೋಗು');

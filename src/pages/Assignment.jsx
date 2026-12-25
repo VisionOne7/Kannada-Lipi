@@ -11,6 +11,7 @@ import PageHeader from '../components/PageHeader';
 import HighlightedTextarea from '../components/HighlightedTextarea';
 import OutputText from '../components/OutputText';
 import TurtleCanvas from '../components/TurtleCanvas';
+import SwaraPlayer from '../components/SwaraPlayer';
 import './Assignment.css';
 
 const NAME_KEY = 'kl_assignment_name';
@@ -133,6 +134,7 @@ const Assignment = () => {
                     <section className="asg-output">
                         <span className="asg-output-label"><Terminal size={14} aria-hidden="true" /> {t('ಔಟ್‌ಪುಟ್', 'Output')}</span>
                         <div className="asg-screen">
+                            {result?.music && <SwaraPlayer music={result.music} />}
                             {result?.turtle?.commands?.length > 0 && <TurtleCanvas turtle={result.turtle} compact />}
                             <OutputText text={result ? result.output : ''} placeholder={t('ರನ್ ಮಾಡಿ ಫಲಿತಾಂಶ ನೋಡಿ', 'Run to see the result')} />
                         </div>
